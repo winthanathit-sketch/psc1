@@ -25,7 +25,7 @@ header h1{font-size:clamp(24px,4vw,38px)}
 header p{margin:0;color:#c9d6f2;font-size:15px;flex-basis:100%}
 .tabs{display:flex;gap:6px}.tabs a{color:#c9d6f2;text-decoration:none;padding:8px 14px;border-radius:10px;font-size:15px;min-height:40px;display:inline-flex;align-items:center}.tabs a.on{background:#fff;color:#0a2a66;font-weight:500}
 </style>
-<header><div class="in"><h1>จำลองเหตุการณ์เครือข่าย</h1><nav class="tabs"><a href="index.html" class="on">จำลองเหตุการณ์</a><a href="campus.html">ผังอาคาร</a></nav><p>กดเลือกเหตุการณ์ หรือคลิก AP, สาย LAN, Firewall, Switch หรือเครื่องผู้ใช้ในฉากได้ทุกชั้น</p></div></header>
+<header><div class="in"><h1>จำลองเหตุการณ์เครือข่าย</h1><p>กดเลือกเหตุการณ์ หรือคลิก AP, สาย LAN, Firewall, Switch หรือเครื่องผู้ใช้ในฉากได้ทุกชั้น</p></div></header>
 
 <style>
 .stage{position:relative;background:light-dark(#e9edf2,#12161c)}
@@ -88,6 +88,11 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-tem
 .m small{font-size:13px;color:var(--mut)}
 .bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.bar div{height:100%;transition:width .4s}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
+.inc{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.inc h3{font-size:15px;margin:10px 0 6px}
+#incT{width:100%;border-collapse:collapse;font-size:14px}#incT td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}#incT td:first-child{color:var(--mut);width:38%}
+.scroll{overflow-x:auto}.devs{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}.devs th{text-align:left;color:var(--mut);font-weight:500;padding:5px 6px;border-bottom:1px solid var(--line)}.devs td{padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.bad{color:#e6261f;font-weight:500}.warn{color:#c98a00;font-weight:500}.ok{color:#00a05a;font-weight:500}
+#logL{margin:0;padding-left:20px;font-size:13px;max-height:180px;overflow:auto}#logL li{padding:2px 0}#logL time{color:var(--mut);margin-right:6px;font-variant-numeric:tabular-nums}
 </style>
 <main>
 <section class="box" aria-label="เลือกเหตุการณ์">
@@ -101,6 +106,9 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-tem
 <p class="row"><span>เกิดอะไรขึ้น</span><b id="sWhat" style="font-weight:400"></b></p>
 <p class="row"><span>ระบบรับมืออย่างไร</span><b id="sSys" style="font-weight:400"></b></p>
 <p class="row" id="sExtraRow" style="display:none"><span>สถานะเพิ่มเติม</span><b id="sExtra" style="font-weight:400"></b></p>
+<div class="inc"><h3>รายละเอียดเหตุการณ์</h3><table id="incT"></table>
+<h3 id="devH">เครื่องและผู้ใช้ที่เกี่ยวข้อง</h3><div class="scroll"><table class="devs"><thead><tr><th>ผู้ใช้</th><th>เครื่อง</th><th>IP</th><th>MAC</th><th>ตำแหน่ง</th><th>สถานะ</th></tr></thead><tbody id="devB"></tbody></table></div>
+<h3>บันทึกเหตุการณ์</h3><ol id="logL"></ol><p class="note" style="margin-top:4px">ชื่อผู้ใช้ IP และ MAC เป็นข้อมูลตัวอย่างสำหรับสาธิต</p></div>
 <div class="meters">
 <div class="m"><span>ขาเข้า (ดาวน์โหลด)</span><strong id="mIn">0</strong> <small>Mbps</small><div class="bar"><div id="bIn" style="background:#ff9a1f;width:0"></div></div></div>
 <div class="m"><span>ขาออก (อัปโหลด)</span><strong id="mOut">0</strong> <small>Mbps</small><div class="bar"><div id="bOut" style="background:#b46cff;width:0"></div></div></div>
@@ -115,7 +123,7 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-tem
 <script src="OrbitControls.js"></script>
 <script>
 {
-const nm=(k,i)=>k===1?'โรงอาหาร '+(i+1):(k>2?'ห้องคอม ':'ห้อง ')+(k*100+1+i);const apn=(k,i)=>'AP '+(k===1?'โรงอาหาร '+(i+1):(k*100+1+i));const usr=k=>k===1?'คน':'นักศึกษา';const FS=['cable','apfail','overload','intruder','virus','loop','rogue','ransom','phish','bw'];
+const nm=(k,i)=>k===1?'โรงอาหาร '+(i+1):(k>2?'ห้องคอม ':'ห้อง ')+(k*100+1+i);const apn=(k,i)=>'AP '+(k===1?'โรงอาหาร '+(i+1):(k*100+1+i));const usr=k=>k===1?'คน':'นักศึกษา';const FS=['cable','apfail','overload','intruder','virus','loop','rogue','ransom','phish','bw','brute','dhcp'];
 const SC={
 normal:{g:'ทั้งหมด',n:'ปกติ',t:'ทุกอุปกรณ์ทำงานปกติ',w:'คนในโรงอาหาร ห้องเรียน ห้องคอม และที่สนามบาส ใช้อินเทอร์เน็ตผ่าน WiFi ตามปกติ',s:'ข้อมูลขาเข้าวิ่งจากอินเทอร์เน็ต ผ่าน Firewall และ Switch ไปยัง AP ทั้ง 4 ชั้นและที่สนามบาส ขาออกวิ่งย้อนกลับเส้นทางเดิม',lv:0},
 isp:{g:'อินเทอร์เน็ต',n:'ISP หลักหลุด',t:'อินเทอร์เน็ตสายหลักหลุด',w:'สายไฟเบอร์ของผู้ให้บริการหลักขาด หรือผู้ให้บริการมีปัญหา',s:'Firewall ตรวจพบว่าสายหลักใช้ไม่ได้ และสลับไปใช้ ISP สำรองเองภายในไม่กี่วินาที ผู้ใช้ยังออกอินเทอร์เน็ตได้',lv:1},
@@ -135,6 +143,12 @@ rogue:{g:'AP',n:'มี AP ปลอม',t:k=>'มีคนตั้ง AP ป�
 ransom:{g:'ผู้ใช้',n:'Ransomware',t:k=>'เครื่องใน'+nm(k,1)+' ติด Ransomware',w:k=>'เครื่องใน'+nm(k,1)+' ติด Ransomware และพยายามติดต่อเซิร์ฟเวอร์ของแฮกเกอร์เพื่อเข้ารหัสไฟล์',s:'Firewall บล็อกการเชื่อมต่อออกไปยังเซิร์ฟเวอร์แฮกเกอร์ และตัดเครื่องนั้นออกจากเครือข่าย ไฟล์ของเครื่องอื่นปลอดภัย',lv:1},
 phish:{g:'ผู้ใช้',n:'เปิดเว็บหลอกลวง',t:k=>'มีคนใน'+nm(k,1)+' กดลิงก์หลอกลวง',w:k=>'ผู้ใช้ใน'+nm(k,1)+' กดลิงก์ในอีเมลที่พาไปเว็บหลอกขโมยรหัสผ่าน (Phishing)',s:'Firewall กรองเว็บ (Web Filter) รู้ว่าเว็บนี้อันตรายและบล็อกไว้ ผู้ใช้จึงไม่เสียรหัสผ่าน',lv:1},
 bw:{g:'ผู้ใช้',n:'โหลดหนักจนเน็ตช้า',t:k=>'มีคนใน'+nm(k,1)+' โหลดไฟล์หนัก',w:k=>'มีเครื่องใน'+nm(k,1)+' ดาวน์โหลดไฟล์ขนาดใหญ่ตลอดเวลา แย่งความเร็วอินเทอร์เน็ตของคนอื่น',s:'Firewall ใช้ QoS จำกัดความเร็วของเครื่องนั้น คนอื่นจึงยังใช้งานได้ลื่นตามปกติ',lv:1},
+bothisp:{g:'อินเทอร์เน็ต',n:'ISP ทั้ง 2 สายหลุด',t:'อินเทอร์เน็ตหลุดทั้ง 2 สาย',w:'สายไฟเบอร์ทั้ง ISP หลักและ ISP สำรองใช้ไม่ได้พร้อมกัน',s:'ทุกจุดออกอินเทอร์เน็ตไม่ได้ แต่ระบบภายใน เช่น WiFi และเครื่องในห้องคอม ยังทำงานได้ ระบบแจ้งเตือนผู้ดูแลทันที',lv:2},
+dns:{g:'อินเทอร์เน็ต',n:'DNS ของ ISP ล่ม',t:'DNS ของผู้ให้บริการล่ม',w:'เซิร์ฟเวอร์ DNS ของผู้ให้บริการล่ม ทำให้เปิดเว็บด้วยชื่อไม่ได้',s:'Firewall สลับไปใช้ DNS สำรองเอง ผู้ใช้เปิดเว็บได้ตามปกติ',lv:1},
+scan:{g:'Firewall',n:'ถูกสแกนหาช่องโหว่',t:'มีคนสแกนหาช่องโหว่',w:'มีเครื่องจากภายนอกสแกนพอร์ตเพื่อหาช่องโหว่ของเครือข่าย',s:'ระบบป้องกันการบุกรุก (IPS) ใน Firewall ตรวจพบ บล็อก IP นั้น และแจ้งเตือนผู้ดูแล',lv:1},
+brute:{g:'AP',n:'มีคนเดารหัส WiFi',t:k=>'มีคนพยายามเดารหัส WiFi ที่ชั้น '+k,w:k=>'มีคนที่ทางเดินชั้น '+k+' ลองเดารหัสผ่าน WiFi ซ้ำหลายครั้ง',s:'ระบบล็อกเครื่องที่เดารหัสผิดเกินกำหนด และแจ้งเตือนผู้ดูแล',lv:1},
+dhcp:{g:'Switch',n:'IP เต็ม (DHCP)',t:k=>'IP ของ'+nm(k,2)+' ไม่พอแจก',w:k=>'มีอุปกรณ์มาต่อใน'+nm(k,2)+' มากจนวง IP ที่แจกได้เต็ม เครื่องที่มาใหม่ต่อเน็ตไม่ได้',s:'ระบบแจ้งเตือนผู้ดูแลและขยายวง IP อัตโนมัติ ภายในไม่กี่วินาทีเครื่องที่ต่อไม่ได้ก็กลับมาใช้งานได้',lv:1},
+upslow:{g:'ไฟฟ้า',n:'ไฟดับนานจน UPS ใกล้หมด',t:'ไฟดับนาน UPS ใกล้หมด',w:'ไฟดับต่อเนื่องนานจนแบตเตอรี่ UPS เหลือน้อย',s:'UPS สั่งให้ Firewall และ Switch ปิดเครื่องอย่างปลอดภัยก่อนแบตหมด ป้องกันอุปกรณ์เสียหาย เมื่อไฟกลับมาระบบจะเปิดเองอัตโนมัติ',lv:2},
 custom:{g:'',n:'กำหนดเอง',t:'จำลองแบบกำหนดเอง',w:'คุณคลิกอุปกรณ์ในฉากเพื่อจำลองเหตุการณ์เอง',s:'',lv:1}};
 const order=['ทั้งหมด','อินเทอร์เน็ต','Firewall','Switch','สาย LAN','AP','ผู้ใช้','ไฟฟ้า'];
 const $=id=>document.getElementById(id);
@@ -183,7 +197,7 @@ const frameM=M(0x50565e,{metalness:.6,roughness:.4});
 const srvG=new THREE.MeshStandardMaterial({color:0x6fb8ff,transparent:true,opacity:0.3,roughness:.1,metalness:.2,depthWrite:false});box(0.04,3.4,6,srvG,-9,1.7,-4);box(6,3.4,0.04,srvG,-12,1.7,-1);
 [[-9,-7],[-9,-1],[-15,-1]].forEach(p=>box(0.08,3.4,0.08,frameM,p[0],1.7,p[1]));
 box(0.08,0.08,6,frameM,-9,3.4,-4);box(6,0.08,0.08,frameM,-12,3.4,-1);
-const srvLeds=[];label('ห้อง Server',-12,3.95,-0.8,'rgba(10,92,255,0.96)',1.2);
+const srvLeds=[];label('ห้อง Server',-13.6,4.0,-6.6,'rgba(10,92,255,0.96)',1.2);
 {const eg=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(6,3.4,6)),new THREE.LineBasicMaterial({color:0x22d3ee}));eg.position.set(-12,1.7,-4);scene.add(eg);
 const pl=new THREE.PointLight(0x66ccff,0.9,10);pl.position.set(-12,3,-3.5);scene.add(pl);
 box(5.8,0.02,5.8,M(0x1f3b63,{roughness:.35,metalness:.2}),-12,0.01,-4);for(let i=-2;i<=2;i++)box(5.8,0.005,0.02,M(0x3d6aa3),-12,0.025,-4+i*1.15);
@@ -235,15 +249,15 @@ box(1.08,0.85,0.95,M(0x24272c,{metalness:.5,roughness:.4}),0,0.55,0.18,rack);
 const upsScrM=M(0x1d3d2a,{emissive:0x22aa55,emissiveIntensity:.5});box(0.32,0.16,0.02,upsScrM,-0.2,0.7,0.66,rack);
 const upsLed=box(0.05,0.05,0.02,M(0x22dd55,{emissive:0x22dd55,emissiveIntensity:1}),0.25,0.7,0.665,rack);
 box(1.08,0.4,0.9,M(0x2a2d33,{metalness:.5,roughness:.4}),0,1.3,0.18,rack);
-const fwLb=label('Firewall',-14.2,2.6,-4.8,'rgba(170,45,35,0.92)',.8,560);
-const swLb=label('Switch',-14.2,2.0,-4.3,'rgba(70,75,85,0.92)',.8,560);
-const upsLb=label('UPS',-14.2,0.6,-4.0,'rgba(40,120,70,0.92)',.8,560);
+const fwLb=label('Firewall',-9.9,3.0,-5.3,'rgba(170,45,35,0.92)',.8,560);
+const swLb=label('Switch',-9.9,2.15,-5.3,'rgba(70,75,85,0.92)',.8,560);
+const upsLb=label('UPS',-9.9,0.8,-5.3,'rgba(40,120,70,0.92)',.8,560);
 const FWP=new THREE.Vector3(-11.5,2.6,-5.0),SWP=new THREE.Vector3(-11.5,2.1,-4.7);
 const shield=new THREE.Mesh(new THREE.SphereGeometry(1.0,40,24),new THREE.MeshBasicMaterial({color:0xff9a1f,transparent:true,opacity:0,depthWrite:false}));shield.position.copy(FWP);scene.add(shield);
 const shieldW=new THREE.Mesh(new THREE.IcosahedronGeometry(1.02,2),new THREE.MeshBasicMaterial({color:0xffc040,wireframe:true,transparent:true,opacity:0,depthWrite:false}));shieldW.position.copy(FWP);scene.add(shieldW);
 const blockLb=label('BLOCK',-11.5,4.15,-4.4,'rgba(220,20,20,0.97)',1.5,360);blockLb.visible=false;blockLb.renderOrder=20;const blockBase=blockLb.scale.clone();
 
-const trayM=M(0x9ea4ab,{metalness:.75,roughness:.35});
+const trayM=M(0xc3c8ce,{metalness:.75,roughness:.3});
 function tray(x1,z1,x2,z2,y){const L=Math.hypot(x2-x1,z2-z1),g=new THREE.Group();g.position.set((x1+x2)/2,y,(z1+z2)/2);g.rotation.y=Math.atan2(x2-x1,z2-z1);
 box(0.6,0.02,L,trayM,0,-0.04,0,g);box(0.02,0.12,L,trayM,-0.3,0.02,0,g);box(0.02,0.12,L,trayM,0.3,0.02,0,g);scene.add(g);}
 
@@ -257,15 +271,15 @@ path.add(new THREE.LineCurve3(cur,pts[pts.length-1]));return path;}
 const packets=[];
 const COL={in:0xff9a1f,out:0xb46cff,win:0x22c4ff,wout:0xb46cff};
 function stream(c,wifi){const L=c.getLength(),n=Math.max(2,Math.round(L/2.6)),arr=[];
-['in','out'].forEach(dir=>{for(let k=0;k<n;k++){const m=new THREE.Mesh(new THREE.SphereGeometry(wifi?0.065:0.07,10,8),new THREE.MeshBasicMaterial({color:wifi?(dir=='in'?COL.win:COL.wout):COL[dir]}));scene.add(m);
+['in','out'].forEach(dir=>{for(let k=0;k<n;k++){const m=new THREE.Mesh(new THREE.SphereGeometry(wifi?0.085:0.1,10,8),new THREE.MeshBasicMaterial({color:wifi?(dir=='in'?COL.win:COL.wout):COL[dir]}));scene.add(m);
 const p={c,m,t:(k+(dir=='out'?0.5:0))/n,sp:1.7/L,dir,wifi,on:true,grp:CUR};packets.push(p);arr.push(p);}});return arr;}
 function cable(pts,color,rad,idx){const c=roundPath(pts);const mat=M(color,{roughness:.35,metalness:.1});const t=new THREE.Mesh(new THREE.TubeGeometry(c,260,rad,10,false),mat);t.castShadow=true;scene.add(t);
 const pk=stream(c,false);let hit=null;
 if(idx!==undefined){hit=new THREE.Mesh(new THREE.TubeGeometry(c,140,0.2,6,false),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));hit.userData={kind:'cable',i:idx,grp:CUR};scene.add(hit);}
 return {c,mat,pk,hit};}
-const isp1=cable([[-11.5,CY-1,-11],[-11.5,3.31,-11],[-11.5,3.31,-5.5]],0xf2c200,0.05);
-const isp2=cable([[-6,CY-1,-11],[-6,3.0,-11],[-6,3.0,-6.6],[-11.2,3.0,-6.6],[-11.2,3.31,-6.6],[-11.2,3.31,-5.6]],0x2fbf71,0.05);
-const patch=cable([[-10.98,2.6,-4.83],[-10.98,2.6,-4.68],[-10.98,2.1,-4.68],[-10.98,2.1,-4.83]],0x1f6fe0,0.03);
+const isp1=cable([[-11.5,CY-1,-11],[-11.5,3.31,-11],[-11.5,3.31,-5.5]],0xf2c200,0.085);
+const isp2=cable([[-6,CY-1,-11],[-6,3.0,-11],[-6,3.0,-6.6],[-11.2,3.0,-6.6],[-11.2,3.31,-6.6],[-11.2,3.31,-5.6]],0x2fbf71,0.085);
+const patch=cable([[-10.98,2.6,-4.83],[-10.98,2.6,-4.68],[-10.98,2.1,-4.68],[-10.98,2.1,-4.83]],0x1f6fe0,0.045);
 const atkCurve=roundPath([[-1,CY-0.2,-10.9],[-1,CY-0.2,-11.25],[-9,CY-0.2,-11.25],[-11.38,CY-1,-11.25],[-11.38,3.43,-11.25],[-11.38,3.43,-5.45],[-11.45,2.75,-5.1]],0.3);
 const mwCurve=roundPath([[-11.38,CY-1,-11.1],[-11.38,3.43,-11.1],[-11.38,3.43,-5.45],[-11.45,2.75,-5.1]],0.25);
 function redPk(n){const a=[];for(let k=0;k<n;k++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.1,14,10),new THREE.MeshBasicMaterial({color:0xe01f1f}));m.visible=false;scene.add(m);a.push({m,t:k/n});}return a;}
@@ -280,7 +294,7 @@ const ap=[],clickables=[],devices=[];
 let portN=0;function nextPort(){const i=portN++,row=Math.floor(i/7);return {x:-11.82+(i%7)*0.115,y:2.15-row*0.09,z:-4.6+row*0.12};}
 function apCable(ax,az,k,o,topY){const p=nextPort(),ty=TYk(k);return [[p.x,p.y,-4.83],[p.x,p.y,p.z],[p.x,ty,p.z],[-11.5+o,ty,p.z],[-11.5+o,ty,3.4+o],[ax+o,ty,3.4+o],[ax+o,ty,az],[ax+o,topY,az]];}
 function makeAP(name,ax,ay,az,floor,cablePts,outdoor){const i=ap.length;
-const cb=cable(cablePts,0x1f6fe0,0.035,i);
+const cb=cable(cablePts,0x1565ff,0.06,i);
 const bodyM=M(0xfafaf8,{roughness:.25}),ringM=M(0x2fa8ff,{emissive:0x2fa8ff,emissiveIntensity:1.2});let pos;
 if(outdoor){const body=box(0.55,0.75,0.18,bodyM,ax,ay,az);body.userData={kind:'ap',i};box(0.06,0.06,0.02,ringM,ax,ay-0.25,az+0.1);pos=new THREE.Vector3(ax,ay,az+0.2);clickables.push(body);
 [-0.15,0.15].forEach(o=>box(0.04,0.4,0.04,M(0xdddddd),ax+o,ay+0.55,az));}
@@ -289,12 +303,20 @@ const hit=new THREE.Mesh(new THREE.SphereGeometry(0.9,16,12),new THREE.MeshBasic
 const lb=label('AP '+name,ax+(outdoor?0:2.4),ay+(outdoor?1.3:0.55),az,'rgba(15,110,86,0.92)',.75,620);
 const waves=[];for(let k=0;k<3;k++){const w=new THREE.Mesh(new THREE.RingGeometry(0.85,0.92,64),new THREE.MeshBasicMaterial({color:0x22c4ff,transparent:true,side:THREE.DoubleSide,depthWrite:false}));w.rotation.x=-Math.PI/2;w.position.copy(pos);w.userData.ph=k/3;scene.add(w);waves.push(w);}
 clickables.push(cb.hit,hit);
-ap.push({name,pos,floor,cb,bodyM,ringM,lb,waves,up:true,boost:false,amber:false,rej:0,grp:CUR,outdoor:!!outdoor});return i;}
-function addDevice(pos,home,li,scrM){const d={pos,home,li,hi:devices.filter(x=>x.home===home).length,scrM,srv:home,grp:CUR};{const h=new THREE.Mesh(new THREE.SphereGeometry(0.4,8,6),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));h.position.copy(pos);h.userData={kind:'dev',i:devices.length,grp:CUR};scene.add(h);clickables.push(h);}d.pk=stream(new THREE.LineCurve3(ap[home].pos.clone(),pos),true);devices.push(d);return d;}
+ap.push({name,port:'Gi1/0/'+portN,pos,floor,cb,bodyM,ringM,lb,waves,up:true,boost:false,amber:false,rej:0,grp:CUR,outdoor:!!outdoor});return i;}
+const FN=['ณัฐพล','กมลชนก','ธนวัฒน์','พิมพ์ชนก','ศุภกร','อรอุมา','ภัทรพล','ชุติมา','วรเมธ','ปวีณา','กิตติพัฒน์','ศิริพร','อนันดา','จิราพร','ธีรภัทร','สุนิสา','พงศกร','เบญจมาศ','ชยพล','รัชนก'],LN=['ใจดี','สุขสวัสดิ์','ทองมา','ศรีสุข','แก้วประเสริฐ','มั่นคง','พึ่งบุญ','รุ่งเรือง','วงศ์ไทย','บุญมี'];
+const hx=n=>('0'+(n&255).toString(16).toUpperCase()).slice(-2);
+function devMeta(d){const a=ap[d.home],n=devices.length,lab=/^[34]0\d$/.test(a.name),caf=/โรงอาหาร/.test(a.name),staff=/ห้องครัว/.test(a.name);
+d.user=(staff?'แม่ครัว ':lab||/^20\d$/.test(a.name)?'นศ. ':'')+FN[(n*7)%FN.length]+' '+LN[(n*3)%LN.length];
+d.type=lab?'PC':/^20\d$/.test(a.name)?'โน้ตบุ๊ก':(staff&&d.li===3)?'แท็บเล็ต POS':'มือถือ';
+d.code=(d.type==='PC'?'PC':d.type==='โน้ตบุ๊ก'?'NB':d.type==='แท็บเล็ต POS'?'POS':'MB')+'-'+(lab||/^20\d$/.test(a.name)?a.name:caf?'CAF':staff?'KIT':/หอประชุม/.test(a.name)?'AUD':'OUT')+'-'+String(d.hi+1).padStart(2,'0');
+const fl=a.floor||0;d.ip='10.10.'+(fl*10+((ap.indexOf(a)%3)+1))+'.'+(20+d.hi);d.mac=['3C','A6','F2',hx(n*37),hx(n*11+5),hx(n*53+9)].join(':');
+d.loc=(/^\d+$/.test(a.name)?(lab?'ห้องคอม ':'ห้อง ')+a.name:a.name)+' ที่นั่ง '+(d.hi+1);}
+function addDevice(pos,home,li,scrM){const d={pos,home,li,hi:devices.filter(x=>x.home===home).length,scrM,srv:home,grp:CUR};devMeta(d);{const h=new THREE.Mesh(new THREE.SphereGeometry(0.4,8,6),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));h.position.copy(pos);h.userData={kind:'dev',i:devices.length,grp:CUR};scene.add(h);clickables.push(h);}d.pk=stream(new THREE.LineCurve3(ap[home].pos.clone(),pos),true);devices.push(d);return d;}
 
 function rooms(k){const y0=FY(k);[-9,-1.5,6].forEach(x=>box(0.15,3.4,9,partM,x,y0+1.7,-2.5));}
-function roomFront(k,i,name){const y0=FY(k),cx=CX[i],x0=cx-3.75,x1=cx+3.75,w=x1-x0-1.6,c0=x0+w/2;
-box(w,1.0,0.15,partM,c0,y0+0.5,2);box(w,2.4,0.04,glass,c0,y0+2.2,2);box(w,0.08,0.08,frameM,c0,y0+3.4,2);box(0.08,3.4,0.08,frameM,x1-1.6,y0+1.7,2);
+function roomFront(k,i,name){const y0=FY(k),cx=CX[i],x0=cx-3.75,x1=cx+3.75,w=x1-x0-1.6,c0=x0+1.6+w/2;
+box(w,1.0,0.15,partM,c0,y0+0.5,2);box(w,2.4,0.04,glass,c0,y0+2.2,2);box(w,0.08,0.08,frameM,c0,y0+3.4,2);box(0.08,3.4,0.08,frameM,x0+1.6,y0+1.7,2);
 label(name,cx,y0+0.45,2.6,'rgba(10,42,102,0.9)',.75,460);}
 const potM=M(0xb5653a,{roughness:.8}),leafM=M(0x3f8a3c,{roughness:.9}),leaf2M=M(0x5aa64a,{roughness:.9}),trunkM=M(0x6b4a2f,{roughness:.9});
 function plant(x,y,z,s=1){cyl(0.22*s,0.16*s,0.4*s,potM,x,y+0.2*s,z,scene,14);const a=new THREE.Mesh(new THREE.SphereGeometry(0.38*s,14,10),leafM);a.position.set(x,y+0.75*s,z);a.castShadow=true;scene.add(a);
@@ -304,7 +326,7 @@ function palm(x,z){cyl(0.12,0.16,4,M(0x8a7050,{roughness:.9}),x,2,z,scene,10);fo
 function clock(x,y,z){const c=cyl(0.28,0.28,0.04,M(0xffffff,{roughness:.3}),x,y,z,scene,28);c.rotation.x=Math.PI/2;const r=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.03,8,28),M(0x222222));r.position.set(x,y,z+0.01);scene.add(r);box(0.02,0.18,0.01,M(0x111111),x,y+0.07,z+0.03);box(0.13,0.02,0.01,M(0x111111),x+0.05,y,z+0.03);}
 function aircon(x,y,z){box(1.0,0.3,0.24,M(0xf4f4f2,{roughness:.4}),x,y,z);box(0.9,0.04,0.02,M(0xbfc3c7),x,y-0.1,z+0.12);}
 function classroom(cx,k,apIdx,lab){const y0=FY(k);
-clock(cx,y0+3.0,-6.95);aircon(cx+2.9,y0+3.05,-6.85);plant(cx-3.3,y0,-6.3,0.9);plant(cx+3.3,y0,1.3,0.8);
+[-4,-1.2].forEach(z=>[-2.2,2.2].forEach(dx=>box(1.2,0.04,0.6,M(0xffffff,{emissive:0xfff8e8,emissiveIntensity:.9}),cx+dx,y0+3.96,z)));clock(cx,y0+3.0,-6.95);aircon(cx+2.9,y0+3.05,-6.85);plant(cx-3.3,y0,-6.3,0.9);plant(cx+3.3,y0,1.3,0.8);
 box(1.3,0.9,0.04,M(0xc49a6c,{roughness:.9}),cx-3.0,y0+2.0,-6.97);[[-3.25,2.15,0xfff59d],[-2.85,1.9,0x9fd8ff],[-3.0,2.25,0xffc0cb]].forEach(n=>box(0.28,0.22,0.01,M(n[2]),cx+n[0]+0.0,y0+n[1],-6.94));
 if(lab)box(0.9,0.6,0.05,M(0x2a2d33,{metalness:.3}),cx+2.9,y0+1.6,-6.95);
 box(4,1.4,0.05,M(0xfdfdfd,{roughness:.3}),cx,y0+2.0,-6.97);box(4.15,1.55,0.03,frameM,cx,y0+2.0,-6.99);
@@ -320,11 +342,24 @@ const g=new THREE.Group();g.position.set(x,y0+0.75,dz+0.1);scene.add(g);
 box(0.42,0.025,0.3,M(0x8a8f96,{metalness:.7,roughness:.3}),0,0.01,0,g);const sc=new THREE.Group();sc.position.set(0,0.02,-0.15);sc.rotation.x=-0.25;g.add(sc);
 box(0.42,0.28,0.02,M(0x2a2a2a),0,0.14,0,sc);box(0.38,0.24,0.005,scrM,0,0.14,0.012,sc);pos=new THREE.Vector3(x,y0+1.0,dz+0.1);}
 seated(x,y0,dz+0.78);addDevice(pos,apIdx,li,scrM);li++;});});}
-function stairs(k){const yb=FY(k-1),rise=FH/14,run=0.3,stM=M(0xd9d3c7,{roughness:.8}),ang=Math.atan2(FH,14*run),L=Math.hypot(14*run,FH);
-[[-14.6,1,2.6],[13.2,-1,4.5]].forEach(([x0,dir,z0])=>{for(let i=0;i<14;i++)box(run,rise,1.2,stM,x0+dir*(i+0.5)*run,yb+(i+0.5)*rise,z0+0.6);
-const ub=box(L,0.15,1.2,M(0xc8c2b8),x0+dir*7*run,yb+FH/2-0.2,z0+0.6);ub.rotation.z=dir*ang;
-[z0+0.02,z0+1.18].forEach(z=>{const h=box(L,0.06,0.06,frameM,x0+dir*7*run,yb+FH/2+0.95,z);h.rotation.z=dir*ang;});});}
-function slab(k){const y0=FY(k);[-12.5,-7,0.5,6].forEach(x=>plant(x,y0,4.6,0.9));stairs(k);const s=new THREE.Mesh(new THREE.BoxGeometry(28.9,0.3,13.4),new THREE.MeshStandardMaterial({color:0xffffff,map:slabT,roughness:.75}));s.position.set(-0.75,y0-0.15,-0.6);s.receiveShadow=true;scene.add(s);
+const STX=[[-11.4,-1],[10.0,1]],SN=7,SRUN=0.3,SLW=1.1,SZ0=2.3,SLAND=1.4;
+const stairM=M(0xe6e1d7,{roughness:.55}),noseM=M(0x4a4f57,{roughness:.5}),railM=M(0xa8aeb5,{metalness:.8,roughness:.25}),soffM=M(0xd6d0c4,{roughness:.8}),woodM=M(0x8a5a36,{roughness:.5});
+function grail(x1,z1,x2,z2,y){const L=Math.hypot(x2-x1,z2-z1),cx=(x1+x2)/2,cz=(z1+z2)/2,a=Math.atan2(z2-z1,x2-x1);const t=box(L,0.06,0.06,woodM,cx,y+1.0,cz);t.rotation.y=-a;const m=box(L,0.03,0.03,railM,cx,y+0.5,cz);m.rotation.y=-a;
+const n=Math.max(1,Math.round(L/0.9));for(let i=0;i<=n;i++)box(0.04,1.0,0.04,railM,x1+(x2-x1)*i/n,y+0.5,z1+(z2-z1)*i/n);}
+function stairs(k){const yb=FY(k-1),half=FH/2,rise=half/SN,ang=Math.atan2(half,SN*SRUN),L=Math.hypot(SN*SRUN,half),zA=SZ0+SLW/2,zB=SZ0+SLW+0.1+SLW/2,zE=SZ0+2*SLW+0.1;
+STX.forEach(([xs,dir])=>{const xl=xs+dir*SN*SRUN;
+const flight=(y0,x0,d,z)=>{for(let i=0;i<SN;i++){const x=x0+d*(i+0.5)*SRUN,y=y0+(i+0.5)*rise;box(SRUN,rise,SLW,stairM,x,y,z);box(0.04,0.03,SLW,noseM,x+d*(SRUN/2-0.02),y+rise/2,z);}
+const so=box(L,0.18,SLW,soffM,x0+d*SN*SRUN/2,y0+half/2-0.2,z);so.rotation.z=d*ang;
+[z-SLW/2,z+SLW/2].forEach(zz=>{const sp=box(L,0.3,0.05,M(0xbfb8aa),x0+d*SN*SRUN/2,y0+half/2-0.05,zz);sp.rotation.z=d*ang;});
+[z-SLW/2+0.03,z+SLW/2-0.03].forEach(zz=>{const h=box(L+0.1,0.06,0.06,woodM,x0+d*SN*SRUN/2,y0+half/2+0.95,zz);h.rotation.z=d*ang;for(let i=0;i<=SN;i+=2)box(0.035,0.95,0.035,railM,x0+d*(i+0.5)*SRUN,y0+(i+1)*rise+0.47,zz);});};
+flight(yb,xs,dir,zA);
+const lx=xl+dir*SLAND/2;box(SLAND,0.2,2*SLW+0.1,stairM,lx,yb+half-0.1,(zA+zB)/2);
+flight(yb+half,xl,-dir,zB);
+const xe=xl+dir*SLAND;grail(xe,SZ0,xe,zE,yb+half);});}
+function stairOpenRails(k){const y=FY(k),zE=SZ0+2*SLW+0.1;STX.forEach(([xs,dir])=>{const xe=xs+dir*(SN*SRUN+SLAND);grail(xs,SZ0-0.05,xe,SZ0-0.05,y);grail(xs,zE+0.05,xe,zE+0.05,y);grail(xs,SZ0-0.05,xs,SZ0+SLW+0.05,y);});}
+function slab(k){const y0=FY(k);[-7,0.5,6].forEach(x=>plant(x,y0,5.3,0.9));stairs(k);stairOpenRails(k);
+const sm=new THREE.MeshStandardMaterial({color:0xffffff,map:slabT,roughness:.75}),zE=SZ0+2*SLW+0.15;
+[[-15.2,13.7,-7.3,SZ0-0.1],[-11.4,10.0,SZ0-0.1,zE],[-15.2,13.7,zE,6.1]].forEach(([xa,xb,za,zb])=>{const s=new THREE.Mesh(new THREE.BoxGeometry(xb-xa,0.3,zb-za),sm);s.position.set((xa+xb)/2,y0-0.15,(za+zb)/2);s.receiveShadow=true;s.castShadow=true;scene.add(s);});
 box(29.3,0.45,0.35,accM,-0.75,y0-0.2,6.1);
 box(28.5,0.05,0.05,frameM,-0.75,y0+1.05,5.95);for(let x=-14.8;x<=13.4;x+=1.2)box(0.04,1.05,0.04,frameM,x,y0+0.52,5.95);}
 const GROUPS={};function capture(k,fn){const n0=scene.children.length;CUR=k;fn();CUR='';GROUPS[k]=(GROUPS[k]||[]).concat(scene.children.slice(n0));}
@@ -337,7 +372,7 @@ const kM=[0xe0533d,0x2fae6b,0xe0a73d,0x3d7be0];
 box(21.5,1.0,0.8,M(0xdedad2,{roughness:.5}),2.25,0.5,-6.1);box(21.5,0.05,0.9,M(0xb7b2a9,{metalness:.3}),2.25,1.02,-6.1);
 [-6.5,-1,4.5,10].forEach((x,i)=>{box(5,0.35,0.9,M(kM[i]),x,3.1,-6.3);box(0.08,2,0.08,legM,x-2.4,2.0,-5.8);box(0.08,2,0.08,legM,x+2.4,2.0,-5.8);standing(x,0,-6.75,0,0xffffff);});
 label('ร้านอาหาร',2.25,3.75,-6.1,'rgba(150,60,20,0.92)',.85);
-[[-8.4,5.2],[7.6,5.2],[-8.4,-4.6],[13,-4.6]].forEach(p=>plant(p[0],0,p[1],1.2));label('บันได',-12.5,0.4,3.2,'rgba(60,60,60,0.85)',.65).userData.keep=true;label('บันได',11.1,0.4,5.1,'rgba(60,60,60,0.85)',.65).userData.keep=true;
+[[-8.4,5.2],[7.6,5.2],[-8.4,-4.6],[13,-4.6]].forEach(p=>plant(p[0],0,p[1],1.2));label('บันได',-13.2,0.35,5.3,'rgba(60,60,60,0.85)',.65).userData.keep=true;label('บันได',11.8,0.35,5.3,'rgba(60,60,60,0.85)',.65).userData.keep=true;
 [[-8.6,-5.4,0x2f7d32],[-8.1,-5.4,0x1565c0],[12.6,-5.4,0x2f7d32],[13.1,-5.4,0x1565c0]].forEach(b=>cyl(0.22,0.2,0.7,M(b[2]),b[0],0.35,b[1],scene,14));
 clock(2.25,3.55,-6.95);[-5.25,9.75].forEach(x=>aircon(x,3.5,-6.85));
 const tM=M(0xd8c3a0,{roughness:.5}),bM=M(0x8a6a48,{roughness:.7});
@@ -424,6 +459,8 @@ const intrPhone=new THREE.Vector3(11.9,1.4,5.5);
 const intLb=label('คนนอก',11.8,2.5,5.2,'rgba(200,30,30,0.95)',.8);
 let evFloor=2,IA,virusDev;const apOf=(k,i)=>AIDX[k===1?'c'+i:(k===2?'r'+i:'l'+k+i)];
 const virLb=label('ติดไวรัส ถูกตัดออก',0,0,0,'rgba(200,30,30,0.95)',.7,560);
+const MK=[];for(let i=0;i<6;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.05,8,32),new THREE.MeshBasicMaterial({color:0xff2a2a}));ring.rotation.x=Math.PI/2;ring.visible=false;scene.add(ring);const lb=label('',0,0,0,'rgba(200,30,30,0.95)',.62,620);lb.visible=false;MK.push({ring,lb});}
+function setMarkers(list,col){MK.forEach((m,i)=>{const it=list[i];if(!it||!vis(it.d.grp)){m.ring.visible=m.lb.visible=false;return;}m.ring.visible=m.lb.visible=true;m.ring.position.set(it.d.pos.x,it.d.pos.y-0.85,it.d.pos.z+0.5);m.ring.material.color.set(col);m.lb.position.set(it.d.pos.x,it.d.pos.y+1.35,it.d.pos.z);m.lb.userData.set(it.t,col===0xff2a2a?'rgba(200,30,30,0.95)':'rgba(190,120,0,0.95)');});}
 const rogue=new THREE.Group();scene.add(rogue);box(0.8,0.05,0.5,M(0x8a6a48),0,0.75,0,rogue);[[-0.35,-0.2],[0.35,-0.2],[-0.35,0.2],[0.35,0.2]].forEach(l=>box(0.04,0.73,0.04,legM,l[0],0.37,l[1],rogue));
 box(0.45,0.1,0.32,M(0x222222),0,0.83,0,rogue);[-0.15,0.15].forEach(o=>{const a=box(0.03,0.35,0.03,M(0x222222),o,1.05,-0.12,rogue);});const rogueLed=box(0.05,0.03,0.02,M(0xff2020,{emissive:0xff2020,emissiveIntensity:1.5}),0.12,0.85,0.17,rogue);
 const rogueW=new THREE.Mesh(new THREE.RingGeometry(0.6,0.68,48),new THREE.MeshBasicMaterial({color:0xff3030,transparent:true,side:THREE.DoubleSide,depthWrite:false}));rogueW.rotation.x=-Math.PI/2;rogue.add(rogueW);rogueW.position.y=0.9;
@@ -432,45 +469,45 @@ function setIA(){const k=evFloor;IA={fail:apOf(k,0),cable:apOf(k,1),ov:apOf(k,2)
 intruder.position.set(7.2,FY(k),5.2);intLb.position.set(7.2,FY(k)+2.5,5.2);intrPhone.set(7.3,FY(k)+1.4,5.5);rogue.position.set(-3.5,FY(k),4.9);rogueLb.position.set(-3.5,FY(k)+2.4,4.9);virLb.position.set(virusDev.pos.x,virusDev.pos.y+1.0,virusDev.pos.z);}
 setIA();
 
-const RM=[{k:'f1r0',n:'โรงอาหาร',f:1,c:[2.25,0,-0.5]}];[2,3,4].forEach(k=>CX.forEach((cx,i)=>RM.push({k:'f'+k+'r'+i,n:(k>2?'คอม ':'')+(k*100+1+i),f:k,c:[cx,FY(k),-2.5]})));RM.push({k:'aud',n:'หอประชุม',f:0,c:[-10,0,11.5]},{k:'hall',n:'โถงกลางแจ้ง',f:0,c:[-0.25,0,11.5]},{k:'kit',n:'ห้องครัว',f:0,c:[9.25,0,11.5]},{k:'court',n:'สนามบาส',f:0,c:[-0.75,0,22]});
+const RM=[{k:'srv',n:'ห้อง Server',f:1,c:[-12,0,-4]},{k:'f1r0',n:'โรงอาหาร',f:1,c:[2.25,0,-0.5]}];[2,3,4].forEach(k=>CX.forEach((cx,i)=>RM.push({k:'f'+k+'r'+i,n:(k>2?'คอม ':'')+(k*100+1+i),f:k,c:[cx,FY(k),-2.5]})));RM.push({k:'aud',n:'หอประชุม',f:0,c:[-10,0,11.5]},{k:'hall',n:'โถงกลางแจ้ง',f:0,c:[-0.25,0,11.5]},{k:'kit',n:'ห้องครัว',f:0,c:[9.25,0,11.5]},{k:'court',n:'สนามบาส',f:0,c:[-0.75,0,22]});
 $('roomsSel').innerHTML=RM.map(r=>'<button data-r="'+r.k+'">'+r.n+'</button>').join('');
 let mode='all',selFloor=0,selRooms=[],visRooms=new Set(),visFloors=new Set();
 function vis(g){if(!g||mode==='all')return true;if(g.length===3&&g[2]==='s')return visFloors.has(+g[1]);return visRooms.has(g);}
 const PKM=new Set(packets.map(p=>p.m));
 function applyVis(){if(mode==='floor'){visRooms=new Set(RM.filter(r=>r.f===selFloor).map(r=>r.k));visFloors=new Set([selFloor]);}
-else if(mode==='rooms'){visRooms=new Set(selRooms);visFloors=new Set(RM.filter(r=>selRooms.includes(r.k)&&r.f).map(r=>r.f));}
+else if(mode==='rooms'){visRooms=new Set(selRooms);visFloors=new Set(RM.filter(r=>selRooms.includes(r.k)&&r.f&&r.k!=='srv').map(r=>r.f));}
 for(const g in GROUPS){const v=vis(g);GROUPS[g].forEach(o=>{if(PKM.has(o))return;o.visible=(o.isSprite&&!o.userData.keep)?(v&&mode!=='all'):v;});}
 document.querySelectorAll('#floors button').forEach(b=>b.classList.toggle('on',mode==='all'?b.dataset.f==='all':(mode==='floor'&&+b.dataset.f===selFloor)));
 document.querySelectorAll('#roomsSel button').forEach(b=>b.classList.toggle('on',mode==='rooms'&&selRooms.includes(b.dataset.r)));
 if(mode==='all'){ctl.target.set(-0.5,6,8);cam.position.set(24,30,62);}
 else{const rs=RM.filter(r=>visRooms.has(r.k));const c=rs.reduce((a,r)=>[a[0]+r.c[0],a[1]+r.c[1],a[2]+r.c[2]],[0,0,0]).map(v=>v/rs.length);
 let spread=0;rs.forEach(r=>spread=Math.max(spread,Math.hypot(r.c[0]-c[0],r.c[1]-c[1],r.c[2]-c[2])));
-if(mode==='rooms'&&rs.length===1){ctl.target.set(c[0],c[1]+1.0,c[2]);cam.position.set(c[0]+4,c[1]+9,c[2]+13);}else{const f=mode==='floor'?1:Math.max(0.6,Math.min(1.3,0.5+spread/14));ctl.target.set(c[0],c[1]+1.2,c[2]+1);cam.position.set(c[0]+12*f,c[1]+1.2+15*f,c[2]+1+24*f);}}
+if(mode==='rooms'&&rs.length===1&&rs[0].k==='srv'){ctl.target.set(-12,1.7,-5.6);cam.position.set(-10.5,4.6,3.2);}else if(mode==='rooms'&&rs.length===1){ctl.target.set(c[0],c[1]+1.0,c[2]);cam.position.set(c[0]+4,c[1]+9,c[2]+13);}else{const f=mode==='floor'?1:Math.max(0.6,Math.min(1.3,0.5+spread/14));ctl.target.set(c[0],c[1]+1.2,c[2]+1);cam.position.set(c[0]+12*f,c[1]+1.2+15*f,c[2]+1+24*f);}}
 ctl.update();apply();}
 $('floors').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f==='all'){mode='all';selRooms=[];}else{mode='floor';selFloor=+b.dataset.f;selRooms=[];}applyVis();});
 $('roomsSel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.r;
 if(selRooms.includes(k))selRooms=selRooms.filter(x=>x!==k);else{selRooms.push(k);if(selRooms.length>2)selRooms.shift();}
 mode=selRooms.length?'rooms':'all';applyVis();});
 const N=ap.length;
-const fresh=()=>({isp1:true,fw:true,sw:true,ap:Array(N).fill(true),cable:Array(N).fill(true),attack:false,malware:false,overload:false,intruder:false,virus:false,power:true,loop:false,rogue:false,ransom:false,phish:false,bw:false});
-let state=fresh(),scenario='normal',upsMin=30;
+const fresh=()=>({isp1:true,fw:true,sw:true,ap:Array(N).fill(true),cable:Array(N).fill(true),attack:false,malware:false,overload:false,intruder:false,virus:false,power:true,loop:false,rogue:false,ransom:false,phish:false,bw:false,isp2:true,dns:false,scan:false,brute:false,dhcp:false,upslow:false});
+let state=fresh(),scenario='normal',upsMin=30,dhcpT=0;
 function nearestUp(i){let b=-1,bd=1e9;ap.forEach((a,j)=>{if(a.up&&j!==i){let d=a.pos.distanceTo(ap[i].pos);if(a.floor!==ap[i].floor)d+=6;if(a.outdoor)d+=30;if(d<bd){bd=d;b=j;}}});return b;}
-function apply(){const S=state;const internet=S.fw;const viaISP2=!S.isp1;
+function apply(){const S=state;const internet=S.fw&&(S.isp1||S.isp2);const viaISP2=!S.isp1&&S.isp2;
 ap.forEach((a,i)=>{a.up=S.sw&&S.cable[i]&&S.ap[i];a.boost=false;a.amber=false;});
 if(S.overload&&ap[IA.ov].up)ap[IA.ov].amber=true;
 devices.forEach(d=>{let srv=d.home;
 if(!ap[d.home].up)srv=nearestUp(d.home);
 else if(S.overload&&d.home===IA.ov&&d.hi<2&&ap[IA.ovTo].up)srv=IA.ovTo;
-if((S.virus||S.ransom)&&d===virusDev)srv=-1;
+if((S.virus||S.ransom)&&d===virusDev)srv=-1;if(S.dhcp&&dhcpT<4&&d.home===IA.ov&&d.hi>=3)srv=-1;
 d.srv=srv;if(srv>=0&&srv!==d.home)ap[srv].boost=true;
 d.scrM.color.set(S.virus&&d===virusDev?0xff6060:(srv<0?0x555a60:0x9fd8ff));d.scrM.emissive.set(S.virus&&d===virusDev?0xff2020:(srv<0?0x000000:0x4fa8e0));
 d.pk.forEach(p=>{p.on=srv>=0;if(srv>=0){p.c=new THREE.LineCurve3(ap[srv].pos.clone(),d.pos);p.sp=1.7/p.c.getLength();p.grp=d.grp;
 p.m.material.color.set(!internet?0x9aa0a8:(p.dir==='in'?(srv===d.home?COL.win:0x7be04a):COL.wout));const hog=S.bw&&d===virusDev&&p.dir==='in';p.m.scale.setScalar(hog?2.3:1);if(hog)p.m.material.color.set(0xff5a1f);}});});
 isp1.pk.forEach(p=>p.on=S.isp1&&S.fw);isp2.pk.forEach(p=>p.on=viaISP2&&S.fw);
-isp1.mat.color.set(S.isp1?0xf2c200:0xe23b3b);isp2.mat.emissive.set(viaISP2?0x1a6b3a:0x000000);
+isp1.mat.color.set(S.isp1?0xf2c200:0xe23b3b);isp2.mat.color.set(S.isp2?0x2fbf71:0xe23b3b);isp2.mat.emissive.set(viaISP2?0x1a6b3a:0x000000);
 patch.pk.forEach(p=>p.on=S.fw&&S.sw);
 ap.forEach((a,i)=>{const bad=!S.cable[i]||!S.ap[i];
-a.cb.mat.color.set(!S.cable[i]?(S.loop&&i===IA.cable?0xffb400:0xe23b3b):0x1f6fe0);a.cb.mat.emissive.set(0x000000);
+a.cb.mat.color.set(!S.cable[i]?(S.loop&&i===IA.cable?0xffb400:0xe23b3b):0x1565ff);a.cb.mat.emissive.set(0x0b2f7a);
 a.cb.pk.forEach(p=>{p.on=a.up;p.m.material.color.set(!internet?0x9aa0a8:COL[p.dir]);});
 a.bodyM.color.set(bad?0xf3c4c4:(a.up?0xfafaf8:0xcfd2d6));
 const rc=bad?0xe23b3b:(!a.up?0x555555:(a.amber?0xffb400:0x2fa8ff));a.ringM.color.set(rc);a.ringM.emissive.set(a.up||bad?rc:0x000000);
@@ -482,32 +519,66 @@ else if(a.amber)a.lb.userData.set(n+' โหลดสูง','rgba(190,120,0,0.9
 else if(a.boost)a.lb.userData.set(n+' รับงานแทน','rgba(70,150,40,0.95)');
 else a.lb.userData.set(n,'rgba(15,110,86,0.92)');});
 fwBodyM.color.set(S.fw?0xb3302a:0x5a2a28);
-{const t=!S.fw?'Firewall เสีย':S.attack?'Firewall กำลังบล็อกการโจมตี':S.phish?'Firewall บล็อกเว็บหลอกลวง':S.malware?'Firewall บล็อกไฟล์อันตราย':S.ransom?'Firewall บล็อก Ransomware':S.virus?'Firewall ตัดเครื่องติดไวรัส':S.bw?'Firewall ใช้ QoS จำกัดความเร็ว':viaISP2?'Firewall สลับไป ISP สำรอง':'Firewall';fwLb.userData.set(t,!S.fw?'rgba(200,40,40,0.95)':(t!=='Firewall'?'rgba(200,110,0,0.95)':'rgba(170,45,35,0.92)'));}
-swLb.userData.set(!S.sw?'Switch เสีย':S.loop?'Switch ตัดพอร์ตที่เกิด Loop':'Switch',!S.sw?'rgba(200,40,40,0.95)':S.loop?'rgba(190,120,0,0.95)':'rgba(70,75,85,0.92)');
+{const t=!S.fw?(S.upslow?'Firewall ปิดเครื่องอย่างปลอดภัย':'Firewall เสีย'):(!S.isp1&&!S.isp2)?'Firewall ไม่มีเส้นทางออกเน็ต':S.scan?'Firewall IPS บล็อกการสแกน':S.dns?'Firewall สลับไปใช้ DNS สำรอง':S.attack?'Firewall กำลังบล็อกการโจมตี':S.phish?'Firewall บล็อกเว็บหลอกลวง':S.malware?'Firewall บล็อกไฟล์อันตราย':S.ransom?'Firewall บล็อก Ransomware':S.virus?'Firewall ตัดเครื่องติดไวรัส':S.bw?'Firewall ใช้ QoS จำกัดความเร็ว':viaISP2?'Firewall สลับไป ISP สำรอง':'Firewall';fwLb.userData.set(t,!S.fw?'rgba(200,40,40,0.95)':(t!=='Firewall'?'rgba(200,110,0,0.95)':'rgba(170,45,35,0.92)'));}
+swLb.userData.set(!S.sw?(S.upslow?'Switch ปิดเครื่องอย่างปลอดภัย':'Switch เสีย'):S.dhcp&&dhcpT<4?'DHCP: IP เต็ม':S.loop?'Switch ตัดพอร์ตที่เกิด Loop':'Switch',!S.sw?'rgba(200,40,40,0.95)':S.loop?'rgba(190,120,0,0.95)':'rgba(70,75,85,0.92)');
 upsLb.userData.set(S.power?'UPS พร้อมสำรองไฟ':'UPS จ่ายไฟสำรอง','rgba(40,120,70,0.92)');
 ispLb.userData.set(S.isp1?'ISP หลัก':'ISP หลัก หลุด',S.isp1?'rgba(40,90,170,0.92)':'rgba(200,40,40,0.95)');
-isp2Lb.userData.set(viaISP2?'ISP สำรอง กำลังใช้งาน':'ISP สำรอง (รอใช้งาน)','rgba(30,140,80,0.92)');
-attacker.visible=atkLb.visible=S.attack;atkPk.forEach(p=>p.m.visible=S.attack);
-mwPk.forEach(p=>p.m.visible=S.malware);virPk.forEach(p=>p.m.visible=S.virus||S.ransom);virLb.visible=(S.virus||S.ransom)&&vis(virusDev.grp);if(S.virus||S.ransom)virLb.userData.set(S.ransom?'Ransomware ถูกบล็อก':'ติดไวรัส ถูกตัดออก','rgba(200,30,30,0.95)');virLb.position.set(virusDev.pos.x,virusDev.pos.y+1.0,virusDev.pos.z);rogue.visible=rogueLb.visible=S.rogue;
-intruder.visible=intLb.visible=S.intruder;intPk.forEach(p=>p.m.visible=S.intruder);
+isp2Lb.userData.set(!S.isp2?'ISP สำรอง หลุด':viaISP2?'ISP สำรอง กำลังใช้งาน':'ISP สำรอง (รอใช้งาน)','rgba(30,140,80,0.92)');
+attacker.visible=atkLb.visible=S.attack||S.scan;atkPk.forEach((p,i)=>p.m.visible=S.attack||(S.scan&&i%3===0));atkLb.userData.set(S.scan?'สแกนหาช่องโหว่':'ผู้โจมตี','rgba(200,30,30,0.95)');
+mwPk.forEach(p=>p.m.visible=S.malware);virPk.forEach(p=>p.m.visible=S.virus||S.ransom);virLb.visible=false;if(S.virus||S.ransom)virLb.userData.set(S.ransom?'Ransomware ถูกบล็อก':'ติดไวรัส ถูกตัดออก','rgba(200,30,30,0.95)');virLb.position.set(virusDev.pos.x,virusDev.pos.y+1.0,virusDev.pos.z);rogue.visible=rogueLb.visible=S.rogue;
+intruder.visible=intLb.visible=S.intruder;intLb.userData.set(S.brute?'เดารหัส WiFi ถูกล็อก':'คนนอก','rgba(200,30,30,0.95)');intPk.forEach(p=>p.m.visible=S.intruder);
 hemi.intensity=S.power?0.75:0.35;dl.intensity=S.power?0.95:0.3;winM.emissiveIntensity=S.power?0.35:0;
 render();}
 
+const LOG=[];const tnow=()=>{const d=new Date();return [d.getHours(),d.getMinutes(),d.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':');};
+function logE(t,cls){LOG.unshift({t:tnow(),m:t,c:cls||''});if(LOG.length>10)LOG.pop();const el=$('logL');el.innerHTML='';LOG.forEach(e=>{const li=document.createElement('li');const tm=document.createElement('time');tm.textContent=e.t;li.appendChild(tm);const sp=document.createElement('span');sp.textContent=e.m;if(e.c)sp.className=e.c;li.appendChild(sp);el.appendChild(li);});}
+function details(){const S=state,rows=[],devs=[];const D=(d,st,cls)=>devs.push({d,st,cls});const apL=i=>'AP '+ap[i].name+' (พอร์ต Switch '+ap[i].port+')';
+const homeOf=i=>devices.filter(d=>d.home===i);const online=devices.filter(d=>d.srv>=0).length;
+switch(scenario){
+case'normal':rows.push(['ผู้ใช้ที่ออนไลน์',online+' เครื่อง'],['AP ที่ทำงาน',ap.filter(a=>a.up).length+' / '+ap.length+' ตัว'],['เส้นทางอินเทอร์เน็ต','ISP หลัก']);break;
+case'isp':rows.push(['สายที่มีปัญหา','ไฟเบอร์ ISP หลัก (WAN1)'],['การดำเนินการ','สลับไป ISP สำรอง (WAN2) อัตโนมัติ'],['เวลาที่ใช้สลับ','ประมาณ 3 วินาที'],['ผู้ใช้ที่หลุด','ไม่มี']);break;
+case'bothisp':rows.push(['สายที่มีปัญหา','WAN1 และ WAN2'],['ผู้ใช้ที่ออกเน็ตไม่ได้',online+' เครื่อง (ทุกคน)'],['ระบบภายใน','ยังใช้งานได้'],['การแจ้งเตือน','ส่งถึงผู้ดูแลแล้ว']);break;
+case'dns':rows.push(['DNS ที่ล่ม','DNS ของ ISP หลัก'],['DNS สำรองที่ใช้แทน','1.1.1.1 และ 8.8.8.8'],['ผู้ใช้ที่ได้รับผลกระทบ','ไม่มี']);break;
+case'attack':rows.push(['แหล่งที่มา','203.0.113.45 และเครือข่ายบอต'],['ประเภท','DDoS (SYN flood)'],['ปลายทาง','IP สาธารณะของ Firewall'],['บล็อกแล้ว',blocked+' ครั้ง'],['ผู้ใช้ที่ได้รับผลกระทบ','ไม่มี']);break;
+case'scan':rows.push(['แหล่งที่มา','198.51.100.23'],['พอร์ตที่ถูกสแกน','22, 23, 445, 3389'],['การดำเนินการ','บล็อก IP นี้ 24 ชั่วโมง'],['บล็อกแล้ว',blocked+' ครั้ง']);break;
+case'malware':rows.push(['ไฟล์ที่ถูกบล็อก','free_game_setup.exe'],['ประเภท','โทรจัน (Trojan)'],['ผู้ที่พยายามดาวน์โหลด',virusDev.user]);D(virusDev,'ดาวน์โหลดถูกบล็อก','warn');break;
+case'phish':rows.push(['เว็บที่ถูกบล็อก','secure-login-update.example'],['ประเภท','เว็บหลอกขโมยรหัสผ่าน'],['ผู้ที่กดลิงก์',virusDev.user]);D(virusDev,'เข้าเว็บถูกบล็อก','warn');break;
+case'virus':case'ransom':rows.push(['เครื่องที่ติด',virusDev.code+' ('+virusDev.type+')'],['ผู้ใช้',virusDev.user],['ตำแหน่ง',virusDev.loc],['IP / MAC',virusDev.ip+' / '+virusDev.mac],['ชนิด',scenario==='ransom'?'Ransomware (พยายามติดต่อ C2 ภายนอก)':'เวิร์มแพร่ผ่านเครือข่าย'],['การดำเนินการ','บล็อกทราฟฟิก และตัดเครื่องออกจากเครือข่าย (กักกัน)'],['บล็อกแล้ว',blocked+' ครั้ง']);D(virusDev,'ถูกกักกัน','bad');break;
+case'bw':rows.push(['เครื่องที่ใช้หนัก',virusDev.code],['ผู้ใช้',virusDev.user],['การใช้งาน','ดาวน์โหลดต่อเนื่องประมาณ 400 Mbps'],['การดำเนินการ','QoS จำกัดไว้ 20 Mbps']);D(virusDev,'ถูกจำกัดความเร็ว','warn');break;
+case'cable':case'apfail':case'loop':{const i=scenario==='apfail'?IA.fail:IA.cable;const h=homeOf(i),to=h.length&&h[0].srv>=0?ap[h[0].srv].name:'-';
+rows.push(['อุปกรณ์ที่มีปัญหา',scenario==='apfail'?'AP '+ap[i].name:scenario==='loop'?'สายในห้อง ต่อวนกลับเข้า '+ap[i].port:'สาย LAN '+ap[i].port+' → AP '+ap[i].name],['AP ที่รับงานแทน','AP '+to],['ผู้ใช้ที่ย้าย AP',h.length+' เครื่อง'],['ผู้ใช้ที่หลุด',h.filter(d=>d.srv<0).length+' เครื่อง']);h.forEach(d=>D(d,d.srv>=0?'ย้ายไป AP '+ap[d.srv].name:'หลุด',d.srv>=0?'warn':'bad'));break;}
+case'apout':{const h=homeOf(outI);rows.push(['อุปกรณ์ที่มีปัญหา',apL(outI)],['AP ที่รับงานแทน',h[0]&&h[0].srv>=0?'AP '+ap[h[0].srv].name:'-'],['ผู้ใช้ที่ย้าย AP',h.length+' เครื่อง']);h.forEach(d=>D(d,d.srv>=0?'ย้ายไป AP '+ap[d.srv].name:'หลุด',d.srv>=0?'warn':'bad'));break;}
+case'overload':{const h=homeOf(IA.ov),mv=h.filter(d=>d.srv!==d.home);rows.push(['AP ที่โหลดสูง',apL(IA.ov)],['ผู้ใช้บน AP นี้',(h.length+18)+' เครื่อง (รวมมือถือ)'],['ย้ายไป AP '+ap[IA.ovTo].name,mv.length+' เครื่อง']);mv.forEach(d=>D(d,'ย้ายไป AP '+ap[IA.ovTo].name,'warn'));break;}
+case'intruder':case'brute':rows.push(['อุปกรณ์ไม่รู้จัก','MAC 9E:41:7C:0D:22:B8'],['ตำแหน่ง','ทางเดินชั้น '+evFloor+' ใกล้ AP '+ap[IA.intr].name],['จำนวนครั้งที่พยายาม',blocked+' ครั้ง'],['การดำเนินการ',scenario==='brute'?'ล็อก MAC นี้ 30 นาที':'ปฏิเสธการเชื่อมต่อ (ยังไม่ยืนยันตัวตน)']);break;
+case'rogue':rows.push(['SSID ปลอม','ชื่อเดียวกับ WiFi จริง'],['MAC ของ AP ปลอม','02:1A:55:9F:30:7E'],['ตำแหน่ง','ทางเดินชั้น '+evFloor],['การดำเนินการ','WIPS บล็อกไม่ให้เครื่องในเครือข่ายเชื่อมต่อ'],['ผู้ใช้ที่หลงต่อ','0 เครื่อง']);break;
+case'dhcp':{const h=homeOf(IA.ov).filter(d=>d.hi>=3);rows.push(['วง IP','10.10.'+(evFloor*10+3)+'.0/24'],['สถานะวง IP',dhcpT>=4?'ขยายแล้ว เหลือว่าง 200 หมายเลข':'เต็ม (0 หมายเลขว่าง)'],['เครื่องที่รับ IP ไม่ได้',dhcpT>=4?'0 เครื่อง':h.length+' เครื่อง']);h.forEach(d=>D(d,dhcpT>=4?'ได้ IP แล้ว':'รอ IP',dhcpT>=4?'ok':'bad'));break;}
+case'fwdown':rows.push(['อุปกรณ์ที่มีปัญหา','Firewall'],['ผู้ใช้ที่ออกเน็ตไม่ได้',online+' เครื่อง (ทุกคน)'],['คำแนะนำ','ติดตั้ง Firewall สำรอง (HA)']);break;
+case'swdown':rows.push(['อุปกรณ์ที่มีปัญหา','Core Switch'],['AP ที่ดับ',ap.length+' ตัว'],['ผู้ใช้ที่หลุด',devices.length+' เครื่อง (ทุกคน)'],['คำแนะนำ','ติดตั้ง Switch สำรองและเดินสายซ้ำซ้อน']);break;
+case'power':rows.push(['แหล่งไฟ','UPS (การไฟฟ้าดับ)'],['อุปกรณ์ที่ UPS จ่ายไฟ','Firewall, Switch, Server และ AP ผ่าน PoE'],['สำรองไฟได้อีก','ประมาณ '+upsMin+' นาที']);break;
+case'upslow':rows.push(['แบตเตอรี่ UPS','ต่ำกว่า 10%'],['การดำเนินการ','ปิด Firewall และ Switch อย่างปลอดภัย'],['ผู้ใช้ที่หลุด',devices.length+' เครื่อง']);break;
+case'custom':{ap.forEach((a,i)=>{if(!S.ap[i]||!S.cable[i])rows.push([(!S.ap[i]?'AP เสีย':'สายขาด'),'AP '+a.name+' ('+a.port+')']);});if(!S.fw)rows.push(['อุปกรณ์เสีย','Firewall']);if(!S.sw)rows.push(['อุปกรณ์เสีย','Switch']);
+if(S.virus){rows.push(['เครื่องติดไวรัส',virusDev.code+' · '+virusDev.user]);D(virusDev,'ถูกกักกัน','bad');}
+devices.filter(d=>d.srv!==d.home&&!(S.virus&&d===virusDev)).slice(0,24).forEach(d=>D(d,d.srv>=0?'ย้ายไป AP '+ap[d.srv].name:'หลุด',d.srv>=0?'warn':'bad'));if(!rows.length)rows.push(['สถานะ','ทุกอุปกรณ์ทำงานปกติ']);break;}}
+return {rows,devs};}
+function renderDetails(){const {rows,devs}=details();const T=$('incT');T.innerHTML='';rows.forEach(([k,v])=>{const tr=T.insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=v;});
+const B=$('devB');B.innerHTML='';devs.forEach(x=>{const tr=B.insertRow();[x.d.user,x.d.code+' ('+x.d.type+')',x.d.ip,x.d.mac,x.d.loc].forEach(v=>tr.insertCell().textContent=v);const c=tr.insertCell();c.textContent=x.st;c.className=x.cls;});
+$('devH').style.display=devs.length?'':'none';B.closest('.scroll').style.display=devs.length?'':'none';
+setMarkers(devs.slice(0,6).map(x=>({d:x.d,t:x.d.user+' · '+x.d.code})),devs.some(x=>x.cls==='bad')?0xff2a2a:0xffaa00);}
 function render(){const c=SC[scenario];const S=state;
 document.querySelectorAll('#groups button').forEach(b=>b.classList.toggle('on',b.dataset.s===scenario));const val=v=>typeof v==='function'?v(evFloor):v;
 $('sTitle').textContent=val(c.t);$('sWhat').textContent=val(c.w);
 let sys=val(c.s),extra=[];
 if(scenario==='custom'){const parts=[];ap.forEach((a,i)=>{if(!S.ap[i]||!S.cable[i]){const d=devices.find(x=>x.home===i);parts.push(d.srv>=0?'AP '+a.name+' ใช้ไม่ได้ AP '+ap[d.srv].name+' รับผู้ใช้ไปดูแลแทน':'AP '+a.name+' ใช้ไม่ได้ และไม่มี AP สำรอง ผู้ใช้หลุดสัญญาณ');}});if(!S.fw)parts.push('Firewall เสีย ทุกจุดออกอินเทอร์เน็ตไม่ได้');if(!S.sw)parts.push('Switch เสีย AP ทุกตัวดับ');if(S.virus)parts.push('เครื่องที่เลือกติดไวรัส ระบบบล็อกและตัดออกจากเครือข่าย');sys=parts.join(' / ')||'ทุกอุปกรณ์ทำงานปกติ';}
-if(scenario==='bw')extra.push('จำกัดความเร็วเครื่องนั้นไว้ไม่ให้แย่งคนอื่น');if(scenario==='power')extra.push('UPS สำรองไฟได้อีกประมาณ '+upsMin+' นาที');
+if(scenario==='bw')extra.push('จำกัดความเร็วเครื่องนั้นไว้ไม่ให้แย่งคนอื่น');if(scenario==='dhcp')extra.push(dhcpT>=4?'ขยายวง IP แล้ว ทุกเครื่องกลับมาใช้งานได้':'มี 3 เครื่องยังรับ IP ไม่ได้');if(scenario==='upslow')extra.push('UPS เหลือประมาณ '+upsMin+' นาที');if(scenario==='power')extra.push('UPS สำรองไฟได้อีกประมาณ '+upsMin+' นาที');
 const off=devices.filter(d=>d.srv<0).length;if(off&&scenario!=='virus')extra.push('ผู้ใช้หลุด WiFi '+off+' คน');
 $('sSys').textContent=sys;$('sExtraRow').style.display=extra.length?'':'none';$('sExtra').textContent=extra.join(' / ');
 const lv=scenario==='custom'?((off||!S.fw||!S.sw)?2:1):c.lv;
 $('stDot').style.background=['#00a05a','#ffb400','#e6261f'][lv];$('stText').textContent=['ปกติ','ระบบรับมือได้','กระทบการใช้งาน'][lv];
-$('mPath').textContent=!S.fw?'ใช้ไม่ได้':(S.isp1?'ISP หลัก':'ISP สำรอง');}
+$('mPath').textContent=!S.fw?'ใช้ไม่ได้':S.isp1?'ISP หลัก':S.isp2?'ISP สำรอง':'ใช้ไม่ได้';renderDetails();}
 
-function setScenario(s){scenario=s;setIA();state=fresh();const S=state;
+function setScenario(s){scenario=s;setIA();state=fresh();const S=state;setTimeout(()=>{const c=SC[s];const v=typeof c.t==='function'?c.t(evFloor):c.t;logE(s==='normal'?'ระบบกลับสู่สถานะปกติ':'เริ่มเหตุการณ์: '+v,s==='normal'?'ok':'warn');const d=details().devs;if(d[0]&&s!=='custom')logE('ระบุตัวได้: '+d[0].d.user+' · '+d[0].d.code+' · '+d[0].d.ip,'bad');},0);
 if(s==='isp')S.isp1=false;if(s==='attack')S.attack=true;if(s==='malware')S.malware=true;if(s==='fwdown')S.fw=false;if(s==='swdown')S.sw=false;
-if(s==='cable')S.cable[IA.cable]=false;if(s==='apfail')S.ap[IA.fail]=false;if(s==='apout')S.ap[outI]=false;if(s==='overload')S.overload=true;if(s==='intruder')S.intruder=true;if(s==='virus')S.virus=true;if(s==='loop'){S.loop=true;S.cable[IA.cable]=false;}if(s==='rogue')S.rogue=true;if(s==='ransom')S.ransom=true;if(s==='phish'){S.phish=true;S.malware=true;}if(s==='bw')S.bw=true;if(s==='power'){S.power=false;upsMin=30;}
+if(s==='cable')S.cable[IA.cable]=false;if(s==='apfail')S.ap[IA.fail]=false;if(s==='apout')S.ap[outI]=false;if(s==='overload')S.overload=true;if(s==='intruder')S.intruder=true;if(s==='virus')S.virus=true;if(s==='loop'){S.loop=true;S.cable[IA.cable]=false;}if(s==='rogue')S.rogue=true;if(s==='ransom')S.ransom=true;if(s==='phish'){S.phish=true;S.malware=true;}if(s==='bw')S.bw=true;if(s==='bothisp'){S.isp1=false;S.isp2=false;}if(s==='dns')S.dns=true;if(s==='scan')S.scan=true;if(s==='brute'){S.intruder=true;S.brute=true;}if(s==='dhcp'){S.dhcp=true;dhcpT=0;}if(s==='upslow'){S.power=false;S.upslow=true;S.fw=false;S.sw=false;upsMin=3;}if(s==='power'){S.power=false;upsMin=30;}
 blocked=0;if(FS.includes(s)){mode='floor';selFloor=evFloor;selRooms=[];applyVis();}else apply();try{window.claude?.hot?.snapshot(()=>({s:scenario}))}catch(e){}}
 $('evf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;evFloor=+b.dataset.k;document.querySelectorAll('#evf button').forEach(x=>x.classList.toggle('on',x===b));setScenario(FS.includes(scenario)?scenario:scenario==='custom'?'normal':scenario);});
 $('groups').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setScenario(b.dataset.s);});
@@ -518,14 +589,15 @@ const h=ray.intersectObjects(clickables.filter(o=>o&&vis(o.userData.kind==='ap'?
 r.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
 r.domElement.addEventListener('pointerup',e=>{if(!down)return;const mvd=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(mvd>5)return;const u=pick(e);if(!u)return;
 if(scenario!=='custom'){const keep={ap:[...state.ap],cable:[...state.cable],fw:state.fw,sw:state.sw};setScenario('custom');Object.assign(state,keep);}
-if(u.kind==='ap')state.ap[u.i]=!state.ap[u.i];else if(u.kind==='cable')state.cable[u.i]=!state.cable[u.i];else if(u.kind==='fw')state.fw=!state.fw;else if(u.kind==='sw')state.sw=!state.sw;else if(u.kind==='dev'){const d=devices[u.i];if(state.virus&&virusDev===d)state.virus=false;else{state.virus=true;virusDev=d;}}apply();});
+if(u.kind==='ap')state.ap[u.i]=!state.ap[u.i];else if(u.kind==='cable')state.cable[u.i]=!state.cable[u.i];else if(u.kind==='fw')state.fw=!state.fw;else if(u.kind==='sw')state.sw=!state.sw;else if(u.kind==='dev'){const d=devices[u.i];if(state.virus&&virusDev===d){state.virus=false;logE('กู้คืนเครื่อง '+d.code+' แล้ว','ok');}else{state.virus=true;virusDev=d;logE('ตรวจพบไวรัสที่ '+d.code+' ของ '+d.user+' ('+d.ip+') ที่ '+d.loc,'bad');}}else logE('คลิกเปลี่ยนสถานะ '+(u.kind==='ap'?'AP '+ap[u.i].name:u.kind==='cable'?'สาย '+ap[u.i].port:u.kind==='fw'?'Firewall':'Switch'),'warn');apply();});
 r.domElement.addEventListener('pointermove',e=>{if(down)return;wrap.style.cursor=pick(e)?'pointer':'grab';});
 
 const still=document.documentElement.hasAttribute('data-reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last=performance.now(),T=0,acc=0;
 function step(dt){T+=dt;const S=state;
 packets.forEach(p=>{const v=p.on&&vis(p.grp);p.m.visible=v;if(!v)return;p.t=(p.t+dt*p.sp)%1;p.m.position.copy(p.c.getPointAt(cl(p.dir==='in'?p.t:1-p.t)));});
-if(S.attack){const L=atkCurve.getLength();atkPk.forEach(p=>{p.t+=dt*3.4/L;if(p.t>=1){p.t-=1;burst(FWP);shieldHit=1;blockPulse=1;}p.m.position.copy(atkCurve.getPointAt(cl(p.t)));});}
+if(S.dhcp&&dhcpT<4){dhcpT+=dt;if(dhcpT>=4)apply();}
+if(S.attack||S.scan){const L=atkCurve.getLength();atkPk.forEach(p=>{p.t+=dt*(S.scan?1.8:3.4)/L;if(p.t>=1){p.t-=1;burst(FWP);shieldHit=1;blockPulse=1;}p.m.position.copy(atkCurve.getPointAt(cl(p.t)));});}
 if(S.malware){const L=mwCurve.getLength();mwPk.forEach(p=>{p.t+=dt*1.6/L;if(p.t>=1){p.t-=1;burst(FWP);shieldHit=1;blockPulse=1;}p.m.position.copy(mwCurve.getPointAt(cl(p.t)));});}
 if(S.virus||S.ransom){const vc=ap[virusDev.home].cb.c,a0=ap[virusDev.home].pos,rn=S.ransom;virPk.forEach(p=>{p.t+=dt*0.22;if(p.t>=1){p.t-=1;burst(rn?FWP:SWP);shieldHit=1;blockPulse=1;}
 const e=rn?0.85:1;if(p.t<0.2)p.m.position.lerpVectors(virusDev.pos,a0,p.t/0.2);else if(p.t<e)p.m.position.copy(vc.getPointAt(cl(1-(p.t-0.2)/(e-0.2))));else p.m.position.lerpVectors(SWP,FWP,(p.t-e)/(1-e));});}
@@ -533,7 +605,7 @@ if(S.rogue){const f=(T*0.8)%1;rogueW.scale.setScalar(1+f*4);rogueW.material.opac
 srvLeds.forEach((l,i)=>{l.material.emissiveIntensity=Math.sin(T*5+i*2.3)>0?1.2:0.15;});
 if(S.intruder){const a0=ap[IA.intr].pos;intPk.forEach(p=>{p.t+=dt*0.6;if(p.t>=1){p.t-=1;ap[IA.intr].rej=1;const b=bursts[bi++%bursts.length];b.position.copy(a0);b.userData.life=0;blocked++;}p.m.position.lerpVectors(intrPhone,a0,p.t);});}
 bursts.forEach(b=>{if(b.userData.life<1){b.userData.life=Math.min(1,b.userData.life+dt*2.2);const s=1+b.userData.life*3;b.scale.set(s,s,s);b.material.opacity=0.7*(1-b.userData.life);}else b.material.opacity=0;});
-shieldHit=Math.max(0,shieldHit-dt*2.5);blockPulse=Math.max(0,blockPulse-dt*2.2);blockLb.visible=S.attack||S.malware||S.virus||S.ransom;blockLb.scale.copy(blockBase).multiplyScalar(1+0.45*blockPulse);const sh=S.attack||S.malware||S.virus||S.ransom;
+shieldHit=Math.max(0,shieldHit-dt*2.5);blockPulse=Math.max(0,blockPulse-dt*2.2);blockLb.visible=S.attack||S.malware||S.virus||S.ransom||S.scan;blockLb.scale.copy(blockBase).multiplyScalar(1+0.45*blockPulse);const sh=S.attack||S.malware||S.virus||S.ransom||S.scan;
 shield.material.opacity=sh?0.1+0.25*shieldHit:0;shieldW.material.opacity=sh?0.3+0.5*shieldHit:0;shieldW.rotation.y+=dt*0.6;
 fwLeds.forEach((l,i)=>{const on=S.fw&&Math.sin(T*(S.attack?22:5)+i*2)>0;l.material.emissiveIntensity=on?1.4:0.05;l.material.emissive.set(S.attack?0xff2200:0xff8800);});
 swLeds.forEach((l,i)=>{l.material.emissiveIntensity=S.sw&&Math.sin(T*7+i*1.9)>0?1.3:0.05;});
@@ -545,9 +617,9 @@ const ph=(T*0.35)%1,seg=Math.floor(T*0.35)%4,pa=players[seg].position,pb=players
 ball.position.set(pa.x+(pb.x-pa.x)*ph,0.13+Math.abs(Math.sin(ph*Math.PI*3))*1.1,pa.z+(pb.z-pa.z)*ph);
 if(window._flag)window._flag.rotation.y=Math.sin(T*2)*0.15;players.forEach((p,k)=>{p.position.y=Math.max(0,Math.sin(T*3+k*1.7))*0.08;});
 acc+=dt;if(acc>0.5){acc=0;
-const users=devices.filter(d=>d.srv>=0).length;const base=S.fw?users:0;
+const users=devices.filter(d=>d.srv>=0).length;const base=(S.fw&&(S.isp1||S.isp2))?users:0;
 const tin=base*(S.overload?20:14)*(0.85+Math.random()*0.3)*(S.isp1?1:0.55);const tout=base*(S.overload?7:4.5)*(0.85+Math.random()*0.3)*(S.isp1?1:0.55);
-$('mIn').textContent=Math.round(tin);$('mOut').textContent=Math.round(tout);$('bIn').style.width=Math.min(100,tin/8)+'%';$('bOut').style.width=Math.min(100,tout/3)+'%';$('mBlk').textContent=blocked;
+$('mIn').textContent=Math.round(tin);$('mOut').textContent=Math.round(tout);$('bIn').style.width=Math.min(100,tin/8)+'%';$('bOut').style.width=Math.min(100,tout/3)+'%';$('mBlk').textContent=blocked;if(blocked&&blocked>=(window._lb||0)+10){window._lb=blocked;logE('บล็อกแล้วรวม '+blocked+' ครั้ง','bad');renderDetails();}if(!blocked)window._lb=0;
 if(!S.power&&upsMin>1&&Math.random()<0.5){upsMin--;render();}}}
 function loop(now){const dt=Math.max(0,Math.min((now-last)/1000,0.05));last=now;if(!still)step(dt);else if(acc===0){acc=1;step(0.01);}ctl.update();r.render(scene,cam);requestAnimationFrame(loop);}
 setScenario('normal');applyVis();requestAnimationFrame(loop);
