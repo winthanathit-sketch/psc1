@@ -22,9 +22,10 @@ button{font:inherit}
 header{background:#0a2a66;color:#fff;padding:18px 20px 16px}
 header .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between}
 header h1{font-size:clamp(24px,4vw,38px)}
-header p{margin:0;color:#c9d6f2;font-size:15px}
+header p{margin:0;color:#c9d6f2;font-size:15px;flex-basis:100%}
+.tabs{display:flex;gap:6px}.tabs a{color:#c9d6f2;text-decoration:none;padding:8px 14px;border-radius:10px;font-size:15px;min-height:40px;display:inline-flex;align-items:center}.tabs a.on{background:#fff;color:#0a2a66;font-weight:500}
 </style>
-<header><div class="in"><h1>จำลองเหตุการณ์เครือข่าย</h1><p>กดเลือกเหตุการณ์ หรือคลิก AP, สาย LAN, Firewall, Switch หรือเครื่องผู้ใช้ในฉากได้ทุกชั้น</p></div></header>
+<header><div class="in"><h1>จำลองเหตุการณ์เครือข่าย</h1><nav class="tabs"><a href="index.html" class="on">จำลองเหตุการณ์</a><a href="campus.html">ผังอาคาร</a></nav><p>กดเลือกเหตุการณ์ หรือคลิก AP, สาย LAN, Firewall, Switch หรือเครื่องผู้ใช้ในฉากได้ทุกชั้น</p></div></header>
 
 <style>
 .stage{position:relative;background:light-dark(#e9edf2,#12161c)}
