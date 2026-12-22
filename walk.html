@@ -46,20 +46,24 @@ header p{margin:0;color:#c9d6f2;font-size:15px;flex-basis:100%}
 .pills button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .pills button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .hint{font-size:13px;color:var(--mut)}
+.dd{min-height:40px;min-width:190px;padding:6px 34px 6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-family:inherit;cursor:pointer}.dd:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.ddw{width:100%;max-width:100%}#floors,#roomsSel,#evf,#groups{display:none!important}
 </style>
 <div class="sel">
-<div class="selrow"><b>ชั้น</b><div class="pills" id="floors"><button data-f="all" class="on">ทุกชั้น</button><button data-f="1">ชั้น 1 โรงอาหาร</button><button data-f="2">ชั้น 2 ห้องเรียน</button><button data-f="3">ชั้น 3 ห้องคอม</button><button data-f="4">ชั้น 4 ห้องคอม</button></div></div>
-<div class="selrow"><b>ห้อง</b><div class="pills" id="roomsSel"></div><span class="hint">เลือกได้สูงสุด 2 ห้อง ห้องที่ไม่ได้เลือกจะซ่อน</span></div>
+<div class="selrow" style="display:none"><b>ชั้น</b><div class="pills" id="floors"><button data-f="all" class="on">ทุกชั้น</button><button data-f="1">ชั้น 1 โรงอาหาร</button><button data-f="2">ชั้น 2 ห้องเรียน</button><button data-f="3">ชั้น 3 ห้องคอม</button><button data-f="4">ชั้น 4 ห้องคอม</button></div></div>
+<div class="selrow"><b>ชั้น</b><select class="dd" id="floorDD" aria-label="เลือกชั้น"><option value="all">ทุกชั้น</option><option value="1">ชั้น 1 โรงอาหาร</option><option value="2">ชั้น 2 ห้องเรียน</option><option value="3">ชั้น 3 ห้องคอม</option><option value="4">ชั้น 4 ห้องคอม</option></select><b>ห้อง</b><select class="dd" id="room1DD" aria-label="ห้องที่ 1"></select><select class="dd" id="room2DD" aria-label="ห้องที่ 2"></select></div>
+<div class="selrow" style="display:none"><b>ห้อง</b><div class="pills" id="roomsSel"></div></div>
+<div class="selrow"><span class="hint">เลือกได้สูงสุด 2 ห้อง ห้องที่ไม่ได้เลือกจะซ่อน</span></div>
 <div class="selrow" style="display:none"><b>บทสนทนา</b><button id="aiB" class="aib">เปิด AI บทสนทนา</button><span class="hint" id="aiS">ตอนนี้ใช้บทสนทนาที่เขียนไว้ · เปิด AI ให้แต่งบทใหม่ตามสถานการณ์</span></div>
 </div>
-<style>.wbar{max-width:1240px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wbar b{font-size:14px;color:var(--mut);font-weight:500;margin-right:4px}.wbar button{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+<style>.wbar{max-width:1240px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wbar b{font-size:14px;color:var(--mut);font-weight:500;margin-right:4px}.wbar button{display:none;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
 .xh{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;pointer-events:none}.xh::before,.xh::after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}.xh::before{left:8px;top:0;width:2px;height:18px}.xh::after{top:8px;left:0;height:2px;width:18px}
 .whud{position:absolute;right:12px;top:12px;background:rgba(14,17,22,.75);color:#fff;padding:6px 12px;border-radius:10px;font-size:14px}
 .pad{position:absolute;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,48px);gap:6px}.pad button{height:48px;border-radius:10px;border:0;background:rgba(14,17,22,.6);color:#fff;font-size:18px;touch-action:none}</style>
-<div class="wbar" id="wtp"><b>ไปที่</b><button data-t="c">หน้าอาคาร</button><button data-t="f1">ชั้น 1</button><button data-t="f2">ชั้น 2</button><button data-t="f3">ชั้น 3</button><button data-t="f4">ชั้น 4</button><button data-t="srv">ห้อง Server</button><button data-t="aud">หอประชุม</button><button data-t="kit">ห้องครัว</button></div>
+<div class="wbar" id="wtp"><b>ไปที่</b><button data-t="c">หน้าอาคาร</button><button data-t="f1">ชั้น 1</button><button data-t="f2">ชั้น 2</button><button data-t="f3">ชั้น 3</button><button data-t="f4">ชั้น 4</button><button data-t="srv">ห้อง Server</button><button data-t="aud">หอประชุม</button><button data-t="kit">ห้องเรียนอาหาร</button><select class="dd" id="wtpDD" aria-label="ไปที่"><option value="c">หน้าอาคาร</option><option value="f1">ชั้น 1 โรงอาหาร</option><option value="f2">ชั้น 2 ห้องเรียน</option><option value="f3">ชั้น 3 ห้องคอม</option><option value="f4">ชั้น 4 ห้องคอม</option><option value="srv">ห้อง Server</option><option value="aud">หอประชุม</option><option value="kit">ห้องเรียนอาหาร</option></select></div><script>document.getElementById("wtpDD").onchange=e=>{const b=document.querySelector('#wtp button[data-t="'+e.target.value+'"]');if(b)b.click();e.target.blur();};</script>
 <style>.xh.hot::before,.xh.hot::after{background:#ffd54a}.wtoast{display:none;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);max-width:min(720px,calc(100% - 200px));background:rgba(14,17,22,.88);color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;line-height:1.45}.whint{display:none;position:absolute;left:50%;top:calc(50% + 22px);transform:translateX(-50%);background:rgba(14,17,22,.8);color:#ffd54a;padding:4px 10px;border-radius:8px;font-size:13px;pointer-events:none;white-space:nowrap}</style>
 <div class="stage">
 <div id="wrap"></div>
+<div class="fwban" id="fwBan" role="alert"></div><div class="impact" id="impact"><h4 id="impT"></h4><div id="impB"></div></div>
 <div id="info" class="info"><button class="ix" id="infoX" aria-label="ปิด">×</button><div class="it" id="infoT"></div><div class="id" id="infoD"></div><table id="infoR"></table><div class="ib"><button id="infoA"></button></div></div>
 
 <div class="clk"><div><b id="clkT">08:00</b> <span id="clkP">เข้าแถว</span></div><div class="clkS" id="clkS"></div></div>
@@ -99,6 +103,8 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-tem
 .m small{font-size:13px;color:var(--mut)}
 .bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.bar div{height:100%;transition:width .4s}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
+.fwban{display:none;position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#c8102e;color:#fff;padding:9px 18px;border-radius:12px;font-size:15px;font-weight:600;box-shadow:0 6px 20px rgba(200,16,46,.45);z-index:5;max-width:calc(100% - 24px);text-align:center;animation:fwp 1.2s ease-in-out infinite}@keyframes fwp{50%{box-shadow:0 6px 30px rgba(255,60,60,.9)}}@media (prefers-reduced-motion:reduce){.fwban{animation:none}}
+.impact{display:none;position:absolute;right:12px;top:64px;width:min(300px,calc(100% - 24px));background:rgba(255,255,255,.97);color:#14213d;border-left:5px solid #c8102e;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.22);padding:12px 14px;z-index:5;font-size:13.5px;line-height:1.5}.impact h4{margin:0 0 6px;font-size:15px;color:#c8102e}.impact table{width:100%;border-collapse:collapse;margin:4px 0 8px}.impact td{padding:2px 0;border-top:1px solid #eceef3}.impact td:last-child{white-space:nowrap;padding-left:8px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.impact .x{color:#c8102e}.impact button{margin-top:8px;width:100%;min-height:38px;border:0;border-radius:10px;background:#14213d;color:#fff;font-size:14px;cursor:pointer;font-family:inherit}.impact .o{color:#1f8a4c}
 .info{display:none;position:absolute;left:12px;top:96px;width:min(330px,calc(100% - 24px));background:rgba(255,255,255,.97);color:#14213d;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:14px 16px;z-index:6;font-size:14px;line-height:1.5}.info .it{font-weight:700;font-size:17px;padding-right:26px}.info .id{color:#46546e;margin:4px 0 8px}.info table{width:100%;border-collapse:collapse}.info td{padding:3px 0;border-top:1px solid #e6e9ef;vertical-align:top}.info td:first-child{color:#6b778c;width:38%}.info .ib{margin-top:10px}.info .ib button{width:100%;min-height:40px;border-radius:10px;border:0;background:#c8102e;color:#fff;font-size:14px;cursor:pointer}.info .ib button.ok{background:#1f8a4c}.info .ix{position:absolute;right:8px;top:6px;border:0;background:none;font-size:22px;cursor:pointer;color:#46546e}.aib{min-height:36px;padding:4px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.aib.on{background:#0a5cff;color:#fff}
 .inc{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.inc h3{font-size:15px;margin:10px 0 6px}
 #incT{width:100%;border-collapse:collapse;font-size:14px}#incT td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}#incT td:first-child{color:var(--mut);width:38%}
@@ -110,6 +116,8 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-tem
 <section class="box" aria-label="เลือกเหตุการณ์">
 <h2 style="font-size:20px;margin-bottom:12px">เลือกเหตุการณ์</h2>
 <div class="grp" style="padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px"><h3>ชั้นที่เกิดเหตุ (ใช้กับเหตุการณ์ AP, สาย LAN และผู้ใช้)</h3><div class="chips" id="evf"><button data-k="1">ชั้น 1 โรงอาหาร</button><button data-k="2" class="on">ชั้น 2 ห้องเรียน</button><button data-k="3">ชั้น 3 ห้องคอม</button><button data-k="4">ชั้น 4 ห้องคอม</button></div></div>
+<select class="dd ddw" id="evfDD" aria-label="ชั้นที่เกิดเหตุ"></select>
+<h3 style="font-size:15px;margin:14px 0 6px">เหตุการณ์</h3><select class="dd ddw" id="scDD" aria-label="เลือกเหตุการณ์"></select>
 <div id="groups"></div>
 </section>
 <section class="box" aria-live="polite">
@@ -203,7 +211,7 @@ const FH=4.4,NF=4,FY=k=>(k-1)*FH,TYk=k=>FY(k)+3.6,TOP=NF*FH;let CUR='';
 box(90,0.2,70,M(0xffffff,{map:grassT,roughness:1}),6,-0.22,0);
 box(31,0.2,16,M(0xffffff,{map:floorT,roughness:.7}),-0.75,-0.1,-0.5);
 
-const wallM=M(0xffffff,{map:plasterT,roughness:.9}),partM=M(0xf1ece2,{roughness:.9}),colM=M(0xe6e1d8,{roughness:.7}),accM=M(0x24457a,{roughness:.5});
+const wallM=M(0xffffff,{map:plasterT,roughness:.9}),partM=M(0xf1ece2,{roughness:.9}),colM=M(0xe6e1d8,{roughness:.7}),accM=M(0x3a4048,{roughness:.45,metalness:.15});
 box(28.7,TOP,0.2,wallM,-0.75,TOP/2,-7.1);box(29.3,0.6,0.4,accM,-0.75,TOP+0.3,6.1);box(29.3,0.6,0.4,accM,-0.75,TOP+0.3,-7.1);box(0.4,0.6,13.6,accM,-15.2,TOP+0.3,-0.5);box(0.4,0.6,13.6,accM,13.7,TOP+0.3,-0.5);box(0.2,TOP,13.2,wallM,-15.1,TOP/2,-0.6);box(0.2,TOP,13.2,wallM,13.6,TOP/2,-0.6);
 const winM=M(0x9cc6ea,{emissive:0x7fb2de,emissiveIntensity:.3,roughness:.1,metalness:.3});
 const CX=[-5.25,2.25,9.75];
@@ -570,7 +578,7 @@ if(type==='lunch')return r<0.7?{t:'caf',f:1}:{t:'court',f:1};
 if(type==='leave')return {t:'court',f:1};
 return r<0.5?{t:'corr',f:w.L.f||2,x:rnd(-8,8)}:r<0.8?{t:'court',f:1}:{t:'caf',f:1};}
 const WSH=[0xffffff,0xf7f7f7,0xffffff,0xf2f4f7,0xffffff,0xeef2f8];
-for(let n=0;n<40;n++){const staff=n>=34;const g=standing(rnd(-6,4),0,rnd(19,25),rnd(0,6),staff?0x3a4f7a:WSH[n%WSH.length],true);
+for(let n=0;n<20;n++){const staff=n>=17;const g=standing(rnd(-6,4),0,rnd(19,25),rnd(0,6),staff?0x3a4f7a:WSH[n%WSH.length],true);
 const d={pos:V(0,0,0),home:outI,li:0,hi:99,scrM:M(0),srv:outI,grp:'f1s',walker:true};devices.push(d);d.user='';devMeta(d);d.type='มือถือ';d.code='MB-W-'+String(n+1).padStart(2,'0');
 if(staff)d.user='อ. '+d.user.replace('นศ. ','');else if(!d.user.startsWith('นศ.'))d.user='นศ. '+d.user;
 d.pk=stream(new THREE.LineCurve3(ap[outI].pos.clone(),d.pos),true);
@@ -640,7 +648,7 @@ bad:[['เน็ตหลุดหรือเปล่า เข้าเว็
 fix:[['เมื่อกี้ได้ยินว่าอุปกรณ์มีปัญหา','แต่ของฉันยังใช้ได้ปกตินะ','ระบบสลับให้อัตโนมัติมั้ง'],['เน็ตกระตุกแป๊บหนึ่ง','ตอนนี้กลับมาแล้ว','ดีที่มีตัวสำรอง']]};
 const BAG={};function nextDlg(cat){if(AIQ.length){const k=AIQ.findIndex(d=>d.place===cat||d.place==='any'||cat==='bad'||cat==='fix');if(k>=0)return AIQ.splice(k,1)[0].lines;}
 const src=DLG[cat]||DLG.any;if(!BAG[cat]||!BAG[cat].length){BAG[cat]=src.map((_,i)=>i).sort(()=>Math.random()-0.5);}return src[BAG[cat].pop()];}
-function mood(){const sc=SC[scenario];if(!sc||scenario==='normal')return '';return sc.lv===2?'bad':'fix';}
+function mood(){if(!state.fw||!state.sw||!(state.isp1||state.isp2))return 'bad';const sc=SC[scenario];if(!sc||scenario==='normal')return '';return sc.lv===2?'bad':'fix';}
 /* ===== AI บทสนทนา (ใช้ได้เมื่อเปิดในหน้า Claude) ===== */
 const AIQ=[];let AI=null,aiOn=false,aiBusy=false,aiLast=-1e9,aiSc='';
 function aiStatus(t){const e=$('aiS');if(e)e.textContent=t;}
@@ -656,8 +664,6 @@ function tryAI(){if(AI||!(window.claude&&window.claude.use))return;window.claude
 /* กลุ่มคุยตามจุด */
 const GROUPS_CHAT=[];function chatGroup(cx,y0,cz,n,shirts,grp){const prevCUR=CUR;CUR=grp;const mem=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2+0.4,x=cx+Math.cos(a)*0.65,z=cz+Math.sin(a)*0.65;const g=standing(x,y0,z,Math.atan2(cx-x,cz-z),shirts[i%shirts.length]);mem.push(g);}CUR=prevCUR;GROUPS_CHAT.push({mem,grp,t:rnd(0,3)});}
 capture('hall',()=>chatGroup(2.7,0,12.8,3,[0xffffff,0xf2f4f7,0xffffff],'hall'));
-capture('f2s',()=>chatGroup(2.6,FY(2),5.0,2,[0x3a4f7a,0x6b4f3a],'f2s'));
-capture('f3s',()=>chatGroup(-3.6,FY(3),5.1,3,[0xffffff,0xffffff,0xeef2f8],'f3s'));
 capture('f1r0',()=>chatGroup(5.6,0,-3.4,3,[0xffffff,0xf7f7f7,0x3a4f7a],'f1r0'));
 capture('court',()=>chatGroup(14.8,0,21.5,2,[0x2fae6b,0xe0a73d],'court'));
 const CONV=[];function runConv(mem,lines,grp,onEnd){CONV.push({mem,lines,grp,i:0,t:0,onEnd});}
@@ -676,19 +682,19 @@ const LES={
 kit:{n:'อาหารไทย',l:['วันนี้ทำต้มยำกุ้งน้ำใส ทุกคนล้างมือก่อน','ตั้งน้ำซุปให้เดือด ใส่ข่า ตะไคร้ ใบมะกรูด','ตะไคร้ทุบก่อนหั่น กลิ่นจะออกดี','S:ครูคะ ใส่กุ้งตอนไหนคะ','ใส่ตอนท้าย สุกแล้วปิดไฟทันที','ปรุงรสด้วยน้ำปลา มะนาว พริก','มะนาวใส่ตอนปิดไฟแล้วนะ จะไม่ขม','ชิมแล้วถ่ายรูปส่งงานในแท็บเล็ตที่โต๊ะ']},
 aud:{n:'สัมมนาประจำสัปดาห์',l:['ยินดีต้อนรับทุกคนสู่การสัมมนาวันนี้','หัวข้อคือการเตรียมตัวฝึกงานด้านไอที','เตรียมแฟ้มผลงานให้พร้อมก่อนสัมภาษณ์','ทักษะที่สถานประกอบการต้องการคือแก้ปัญหาเป็น','S:อาจารย์ครับ ควรสอบใบรับรองอะไรก่อนครับ','เริ่มจากพื้นฐานเครือข่ายก่อน แล้วค่อยต่อยอด','ช่วงท้ายมีถามตอบ เชิญยกมือได้เลย']}};
 function lessonOf(T0){if(T0.kit)return LES.kit;if(T0.aud)return LES.aud;const m=/^f(\d)r(\d)$/.exec(T0.grp);if(!m)return LES[5];const k=+m[1],i=+m[2];return LES[2+(k-2)*3+i]||LES[5];}
-TEACH.forEach(T0=>{T0.les=lessonOf(T0);T0.i=0;T0.t=rnd(1,4);});
+TEACH.forEach(T0=>{T0.les=lessonOf(T0);T0.i=0;T0.t=rnd(1,12);});
 function teachUpdate(dt){const inClass=perIdx>=0&&SCHED[perIdx][2]==='class';TEACH.forEach(T0=>{const U=T0.g.userData;
 if(U.arms){U.arms[1].rotation.x=inClass?-0.5+Math.sin(T*1.7)*0.35:0;U.arms[1].rotation.z=inClass?0.2:0;}
 if(!inClass){T0.i=0;return;}T0.t-=dt;if(T0.t>0)return;const L=T0.les.l[T0.i%T0.les.l.length];T0.i++;
-if(L.startsWith('S:')){const ss=SEATS.filter(q=>q.grp===T0.grp);const st=ss.length?ss[Math.floor(Math.random()*ss.length)].g:(T0.kit&&COOKS.length?COOKS[Math.floor(Math.random()*COOKS.length)]:T0.g);say(st,L.slice(2),T0.grp,3.6);T0.t=4.2;}
-else{say(T0.g,(T0.i===1?'['+T0.les.n+'] ':'')+L,T0.grp,4.2,true);T0.t=4.9;}});}
+if(L.startsWith('S:')){const ss=SEATS.filter(q=>q.grp===T0.grp);const st=ss.length?ss[Math.floor(Math.random()*ss.length)].g:(T0.kit&&COOKS.length?COOKS[Math.floor(Math.random()*COOKS.length)]:T0.g);say(st,L.slice(2),T0.grp,3.6);T0.t=rnd(9,13);}
+else{say(T0.g,(T0.i===1?'['+T0.les.n+'] ':'')+L,T0.grp,4.2,true);T0.t=rnd(10,15);}});}
 function chatUpdate(dt){const md=mood();convUpdate(dt);teachUpdate(dt);
 if(md!==chatUpdate.md){chatUpdate.md=md;if(aiOn){aiLast=-1e9;aiFill();}}
 if(aiOn&&AIQ.length<3)aiFill();
 GROUPS_CHAT.forEach(G=>{G.mem.forEach((m,i)=>{const U=m.userData;const tk=(U.talk||0)>0;U.talk=Math.max(0,(U.talk||0)-dt);U.arms[0].rotation.x=tk?-0.7+Math.sin(T*6+i)*0.35:-0.15;U.arms[0].rotation.z=tk?-0.25:0;});
 if(G.busy)return;G.t-=dt;if(G.t>0)return;G.busy=true;const cat=md||(G.grp==='hall'?'hall':G.grp==='court'?'court':G.grp==='f1r0'?'caf':/f\ds/.test(G.grp)?'corr':'any');const lines=Math.random()<0.35&&!md?nextDlg('any'):nextDlg(cat);
-runConv(G.mem.slice().sort(()=>Math.random()-0.5),lines,G.grp,()=>{G.busy=false;G.t=rnd(3,7);});});
-if((chatUpdate.w=(chatUpdate.w||0)+dt)>1.2){chatUpdate.w=0;const idle=walkers.filter(w=>!w.path.length&&w.g.visible&&!w.talking);for(const a of idle){const b=idle.find(o=>o!==a&&o.f===a.f&&o.g.position.distanceTo(a.g.position)<3);if(b&&Math.random()<0.6){
+runConv(G.mem.slice().sort(()=>Math.random()-0.5),lines,G.grp,()=>{G.busy=false;G.t=rnd(14,24);});});
+if((chatUpdate.w=(chatUpdate.w||0)+dt)>4){chatUpdate.w=0;const idle=walkers.filter(w=>!w.path.length&&w.g.visible&&!w.talking);for(const a of idle){const b=idle.find(o=>o!==a&&o.f===a.f&&o.g.position.distanceTo(a.g.position)<3);if(b&&Math.random()<0.25){
 const loc=a.g.position.z>17?'court':a.f===1&&a.g.position.z<2?'caf':a.f>1?'corr':'any';const lines=nextDlg(md||loc).slice(0,3);a.talking=b.talking=true;const need=lines.length*4+1;a.wait=Math.max(a.wait||0,need);b.wait=Math.max(b.wait||0,need);
 a.g.rotation.y=Math.atan2(b.g.position.x-a.g.position.x,b.g.position.z-a.g.position.z);b.g.rotation.y=Math.atan2(a.g.position.x-b.g.position.x,a.g.position.z-b.g.position.z);runConv([a.g,b.g],lines,a.d&&a.d.grp,()=>{a.talking=b.talking=false;});break;}}}
 const camP=cam.position;BUB.forEach(b=>{if(b.life<=0)return;b.life-=dt;if(b.life<=0||!b.who){b.s.visible=false;return;}b.who.getWorldPosition(b.s.position);b.s.position.y+=(b.who.userData.bh||2.55)-(b.who.parent&&b.who.parent!==scene?0:0);
@@ -713,6 +719,22 @@ const hat=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.42,14),M(0xc8102e));hat.po
 const brd=new THREE.Mesh(new THREE.SphereGeometry(0.17,14,10),M(0xffffff));brd.scale.set(1,1.2,0.6);brd.position.set(0,1.72,0.1);g.add(brd);santa.d.user='ซานตาคลอส (กิจกรรมคริสต์มาส)';}}
 {const fl=[0xff4d6d,0xffd166,0xf72585,0xffffff,0x9b5de5];for(let x=-14;x<=13;x+=3.2){if(x>9&&x<12.5)continue;box(2.6,0.35,0.7,M(0x7a5a3c),x,0.18,31.3);for(let q=0;q<14;q++){const b=new THREE.Mesh(new THREE.SphereGeometry(0.07,6,5),M(fl[q%5]));b.position.set(x-1.2+q*0.18,0.42+Math.random()*0.08,31.3+(q%2?0.15:-0.15));scene.add(b);}}}
 {const pv=tileT('#cfc8bb','#b9b1a3',2);pv.repeat.set(2,12);box(2.2,0.04,16,M(0xffffff,{map:pv,roughness:.8}),11.1,0.0,25.2);for(let z=21.5;z<29;z+=3.5){cyl(0.05,0.06,3.2,M(0x2b3038,{metalness:.6}),10.2,1.6,z,scene,8);const lp=new THREE.Mesh(new THREE.SphereGeometry(0.2,12,10),M(0xfff6d8,{emissive:0xffe9a8,emissiveIntensity:1}));lp.position.set(10.2,3.3,z);scene.add(lp);}}
+const NOI=(()=>{const c=document.createElement('canvas');c.width=256;c.height=96;const g=c.getContext('2d');g.fillStyle='#c8102e';g.beginPath();g.roundRect?g.roundRect(4,4,248,88,40):g.rect(4,4,248,88);g.fill();g.strokeStyle='#fff';g.lineWidth=6;g.stroke();g.fillStyle='#fff';g.font='700 44px Anuphan, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('✕ ไม่มีเน็ต',128,50);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return new THREE.SpriteMaterial({map:t,depthTest:false});})();
+const NOS=[];let fwFx=null;
+function fwImpact(dt){const down=!state.fw,ban=$('fwBan'),box_=$('impact');if(!down){if(fwFx&&fwFx.on){fwFx.on=false;fwFx.g.visible=false;NOS.forEach(x=>x.visible=false);ban.style.display=box_.style.display='none';}return;}
+if(!fwFx){const g=new THREE.Group();scene.add(g);const halo=new THREE.Mesh(new THREE.SphereGeometry(1.1,24,18),new THREE.MeshBasicMaterial({color:0xff2020,transparent:true,opacity:.35,depthWrite:false}));halo.position.set(20.5,2.75,-4.3);g.add(halo);
+const beam=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,14,12,1,true),new THREE.MeshBasicMaterial({color:0xff3030,transparent:true,opacity:.45,depthWrite:false,side:THREE.DoubleSide}));beam.position.set(20.5,11,-4.3);g.add(beam);
+const lb=label('Firewall เสีย · ตัดอินเทอร์เน็ตทั้งวิทยาลัย',20.5,18.6,-4.3,'rgba(200,16,46,0.95)',1.1,900);lb.userData.keep=true;g.add(lb);
+const isp=label('อินเทอร์เน็ตเข้าไม่ได้ ✕',24.5,7.2,-4.3,'rgba(200,16,46,0.95)',.8,620);isp.userData.keep=true;g.add(isp);fwFx={g,halo,beam,on:false,t:0};}
+if(!fwFx.on){fwFx.on=true;fwFx.g.visible=true;fwFx.t=0;}fwFx.t+=dt;const pu=0.5+0.5*Math.sin(fwFx.t*5);fwFx.halo.scale.setScalar(1+pu*0.35);fwFx.halo.material.opacity=0.2+pu*0.3;fwFx.beam.material.opacity=0.25+pu*0.35;
+const devs=devices.filter(d=>d.type!=='ปริ้นเตอร์');while(NOS.length<devs.length){const sp=new THREE.Sprite(NOI);sp.scale.set(0.9,0.34,1);sp.renderOrder=11;scene.add(sp);NOS.push(sp);}
+const camP=cam.position;devs.forEach((d,i)=>{const sp=NOS[i];const wp=d.pos;sp.position.set(wp.x,wp.y+(d.walker?1.1:0.55),wp.z);const show=vis(d.grp)&&(!window.WALK||sp.position.distanceTo(camP)<16);sp.visible=show&&(Math.sin(fwFx.t*3+i)>-0.6);});for(let i=devs.length;i<NOS.length;i++)NOS[i].visible=false;
+if((fwImpact.u=(fwImpact.u||0)+dt)>0.8||ban.style.display!=='block'){fwImpact.u=0;const per=[0,0,0,0,0],outd={aud:0,kit:0,court:0};devs.forEach(d=>{const a=ap[d.srv>=0?d.srv:0];const f=a?a.floor:0;if(f)per[f]++;else per[0]++;});
+ban.textContent='⚠ Firewall เสีย — ทุกเครื่องออกอินเทอร์เน็ตไม่ได้ · ได้รับผลกระทบ '+devs.length+' เครื่อง';ban.style.display='block';
+document.getElementById('impT').textContent='ผลกระทบเมื่อ Firewall เสีย';const B=document.getElementById('impB');B.innerHTML='';
+const t1=document.createElement('table');[['ชั้น 1 (โรงอาหาร)',per[1]],['ชั้น 2 (ห้องเรียน)',per[2]],['ชั้น 3 (ห้องคอม)',per[3]],['ชั้น 4 (ห้องคอม)',per[4]],['นอกอาคาร หอประชุม ห้องเรียนอาหาร สนามบาส',per[0]]].forEach(([k,v])=>{const r=t1.insertRow();r.insertCell().textContent=k;r.insertCell().textContent=v+' เครื่อง';});B.appendChild(t1);
+const add=(cls,txt)=>{const d=document.createElement('div');d.className=cls;d.textContent=txt;B.appendChild(d);};
+add('x','✕ เปิดเว็บไซต์ อีเมล ระบบส่งงานออนไลน์ไม่ได้');add('x','✕ สแกนจ่ายเงิน QR ที่โรงอาหารไม่ได้');add('x','✕ วิดีโอคอล คลาวด์ และ AI ใช้ไม่ได้');add('o','✓ WiFi ภายในยังเชื่อมต่อได้');add('o','✓ ปริ้นเตอร์และไฟล์ในวิทยาลัยยังใช้ได้');if(!window.WALK){const bt=document.createElement('button');bt.textContent='ดู Firewall ในห้อง Server';bt.onclick=()=>{selRooms=['srv'];mode='rooms';applyVis();};B.appendChild(bt);}box_.style.display='block';}}
 capture('f4s',()=>{const R=TOP+0.05,pm=M(0x1e3a5f,{metalness:.55,roughness:.2}),fr=M(0xb8bec6,{metalness:.7,roughness:.35});
 box(28.5,0.1,12.8,M(0xbfc4c9,{roughness:.9}),-0.75,R,-0.5);
 for(let i=0;i<4;i++)for(let j=0;j<2;j++){const g=new THREE.Group();g.position.set(-11+i*3.4,R+0.75,-5.2+j*2.3);g.rotation.x=-0.3;scene.add(g);box(3,0.05,1.9,pm,0,0,0,g);for(let q=-1;q<=1;q++)box(0.03,0.06,1.9,fr,q*1.0,0.01,0,g);cyl(0.04,0.04,0.9,fr,-1.3,-0.4,0.6,g,6);cyl(0.04,0.04,0.9,fr,1.3,-0.4,0.6,g,6);}
@@ -720,8 +742,27 @@ for(let i=0;i<4;i++)for(let j=0;j<2;j++){const g=new THREE.Group();g.position.se
 [[7.5,-3],[9.8,-3]].forEach(([x,z])=>{[-0.8,0.8].forEach(o=>[-0.8,0.8].forEach(q=>box(0.1,1.2,0.1,fr,x+o,R+0.6,z+q)));cyl(0.95,0.95,1.8,M(0x3a6ea5,{roughness:.4}),x,R+2.1,z,scene,22);cyl(0.97,0.97,0.06,M(0x2c5582),x,R+3.0,z,scene,22);});
 box(3,2.6,2.6,wallM,2.5,R+1.3,-4.6);box(3.3,0.2,2.9,accM,2.5,R+2.7,-4.6);box(1,2,0.05,M(0x7a8088,{metalness:.5}),2.5,R+1.05,-3.28);
 box(29,0.9,0.15,wallM,-0.75,R+0.45,5.95);});
-const RM=[{k:'srv',n:'ห้อง Server',f:1,c:[19.5,0,-2.5]},{k:'f1r0',n:'โรงอาหาร',f:1,c:[2.25,0,-0.5]}];[2,3,4].forEach(k=>CX.forEach((cx,i)=>RM.push({k:'f'+k+'r'+i,n:(k>2?'คอม ':'')+(k*100+1+i),f:k,c:[cx,FY(k),-2.5]})));RM.push({k:'aud',n:'หอประชุม',f:0,c:[-10,0,11.5]},{k:'hall',n:'โถงกลางแจ้ง',f:0,c:[-0.25,0,11.5]},{k:'kit',n:'ห้องครัว',f:0,c:[9.25,0,11.5]},{k:'court',n:'สนามบาส',f:0,c:[-0.75,0,22]});
+{/* ภาพลักษณ์สถาปัตย์: แผงบังแดดแนวตั้ง ระแนงไม้ กรอบอาคาร กระบะต้นไม้ ทางเดินและภูมิทัศน์ */
+const finM=M(0xd9d4cb,{roughness:.6}),woodM=M(0xa8743f,{roughness:.55}),charM=M(0x34393f,{roughness:.5,metalness:.2}),greenM=M(0x3f8f3a,{roughness:.9}),stoneM=M(0xd8d2c6,{roughness:.85});
+for(let x=-14.6;x<=13.2;x+=1.15)box(0.1,TOP-0.4,0.55,finM,x,TOP/2+0.1,-7.5);
+for(let k=1;k<=NF;k++)box(29.2,0.28,0.7,charM,-0.75,FY(k)+FH-0.05,-7.5);
+[-15.25,13.75].forEach((x,si)=>{const o=si?1:-1;box(0.12,TOP,13.4,charM,x+o*0.05,TOP/2,-0.6);for(let z=-6.6;z<=5.6;z+=0.32)box(0.08,TOP*0.62,0.16,woodM,x+o*0.14,TOP*0.31+FH*0.7,z);box(0.06,TOP-1.2,1.6,winM,x+o*0.2,TOP/2,4.2);box(0.14,TOP-1,0.12,charM,x+o*0.22,TOP/2,3.35);box(0.14,TOP-1,0.12,charM,x+o*0.22,TOP/2,5.05);});
+box(30.4,0.35,14.6,M(0xf4f2ee,{roughness:.6}),-0.75,TOP+0.72,-0.5);box(30.6,0.12,14.8,charM,-0.75,TOP+0.95,-0.5);
+for(let k=2;k<=NF;k++){capture('f'+k+'s',()=>{box(28.4,0.42,0.42,charM,-0.75,FY(k)-0.05,6.55);for(let x=-14.6;x<13.4;x+=0.55){const h=0.35+((x*7.3)%1+1)%1*0.45;box(0.5,h,0.12,greenM,x,FY(k)-0.2-h/2+0.2,6.78);}for(let x=-14.2;x<13.4;x+=1.1){const b=new THREE.Mesh(new THREE.SphereGeometry(0.28,8,6),greenM);b.position.set(x,FY(k)+0.25,6.55);b.scale.y=0.7;scene.add(b);}});}
+for(let x=-15;x<=13.5;x+=2.5){box(0.5,0.6,0.5,stoneM,x,0.3,7.6+0.0);}
+box(31,0.06,1.4,stoneM,-0.75,0.0,7.55);
+[[-17,7,2.2,30],[19,7,2.2,30]].forEach(([x,z,w,d])=>{box(w,0.05,d,stoneM,x,-0.06,z+d/2-8);});
+for(let z=-6;z<=28;z+=4)[-17.6,19.6].forEach(x=>{cyl(0.05,0.06,3.4,charM,x,1.7,z,scene,8);box(0.5,0.12,0.5,charM,x,3.42,z);box(0.36,0.05,0.36,M(0xfff3d0,{emissive:0xffe5a8,emissiveIntensity:1}),x,3.34,z);});
+[[-12.5,18.2],[-12.5,30],[10.8,30]].forEach(([x,z])=>{box(1.8,0.45,0.9,stoneM,x,0.22,z);box(1.6,0.3,0.7,greenM,x,0.6,z);});}
+const RM=[{k:'srv',n:'ห้อง Server',f:1,c:[19.5,0,-2.5]},{k:'f1r0',n:'โรงอาหาร',f:1,c:[2.25,0,-0.5]}];[2,3,4].forEach(k=>CX.forEach((cx,i)=>RM.push({k:'f'+k+'r'+i,n:(k>2?'คอม ':'')+(k*100+1+i),f:k,c:[cx,FY(k),-2.5]})));RM.push({k:'aud',n:'หอประชุม',f:0,c:[-10.75,0,12]},{k:'hall',n:'โถงกลางแจ้ง',f:0,c:[-0.4,0,12]},{k:'kit',n:'ห้องเรียนอาหาร',f:0,c:[11.3,0,12]},{k:'court',n:'สนามบาส',f:0,c:[-0.75,0,24.2]});
 $('roomsSel').innerHTML=RM.map(r=>'<button data-r="'+r.k+'">'+r.n+'</button>').join('');
+{const ro='<option value="">— ไม่เลือกห้อง —</option>'+RM.map(r=>'<option value="'+r.k+'">'+r.n+'</option>').join('');$('room1DD').innerHTML=ro;$('room2DD').innerHTML=ro.replace('ไม่เลือกห้อง','ห้องที่ 2 (ไม่บังคับ)');}
+$('evfDD').innerHTML=[...document.querySelectorAll('#evf button')].map(b=>'<option value="'+b.dataset.k+'"'+(b.classList.contains('on')?' selected':'')+'>'+b.textContent+'</option>').join('');
+$('scDD').innerHTML=order.map(g=>{const ks=Object.keys(SC).filter(k=>SC[k].g===g);return ks.length?'<optgroup label="'+g+'">'+ks.map(k=>'<option value="'+k+'">'+SC[k].n+'</option>').join('')+'</optgroup>':'';}).join('')+'<option value="custom" hidden>กำหนดเอง (คลิกในฉาก)</option>';
+$('floorDD').onchange=e=>{const b=document.querySelector('#floors button[data-f="'+e.target.value+'"]');b&&b.click();};
+const roomDD=()=>{selRooms=[$('room1DD').value,$('room2DD').value].filter((v,i,a)=>v&&a.indexOf(v)===i);mode=selRooms.length?'rooms':'all';applyVis();};$('room1DD').onchange=roomDD;$('room2DD').onchange=roomDD;
+$('evfDD').onchange=e=>{const b=document.querySelector('#evf button[data-k="'+e.target.value+'"]');b&&b.click();};
+$('scDD').onchange=e=>{setScenario(e.target.value);};
 let mode='all',selFloor=0,selRooms=[],visRooms=new Set(),visFloors=new Set();
 function vis(g){if(!g||mode==='all')return true;if(g.length===3&&g[2]==='s')return visFloors.has(+g[1]);return visRooms.has(g);}
 const PKM=new Set(packets.map(p=>p.m));
@@ -729,7 +770,7 @@ function applyVis(){if(mode==='floor'){visRooms=new Set(RM.filter(r=>r.f===selFl
 else if(mode==='rooms'){visRooms=new Set(selRooms);visFloors=new Set(RM.filter(r=>selRooms.includes(r.k)&&r.f&&r.k!=='srv').map(r=>r.f));}
 for(const g in GROUPS){const v=vis(g);GROUPS[g].forEach(o=>{if(PKM.has(o))return;o.visible=(o.isSprite&&!o.userData.keep)?(v&&(mode!=='all'||!!window.WALK)):v;});}
 document.querySelectorAll('#floors button').forEach(b=>b.classList.toggle('on',mode==='all'?b.dataset.f==='all':(mode==='floor'&&+b.dataset.f===selFloor)));
-document.querySelectorAll('#roomsSel button').forEach(b=>b.classList.toggle('on',mode==='rooms'&&selRooms.includes(b.dataset.r)));
+document.querySelectorAll('#roomsSel button').forEach(b=>b.classList.toggle('on',mode==='rooms'&&selRooms.includes(b.dataset.r)));$('floorDD').value=mode==='floor'?String(selFloor):'all';$('room1DD').value=mode==='rooms'?selRooms[0]||'':'';$('room2DD').value=mode==='rooms'?selRooms[1]||'':'';
 if(window.WALK){}else if(mode==='all'){ctl.target.set(1,6,6);cam.position.set(24,30,62);}
 else{const rs=RM.filter(r=>visRooms.has(r.k));const c=rs.reduce((a,r)=>[a[0]+r.c[0],a[1]+r.c[1],a[2]+r.c[2]],[0,0,0]).map(v=>v/rs.length);
 let spread=0;rs.forEach(r=>spread=Math.max(spread,Math.hypot(r.c[0]-c[0],r.c[1]-c[1],r.c[2]-c[2])));
@@ -743,7 +784,7 @@ const N=ap.length;
 const fresh=()=>({isp1:true,fw:true,sw:true,ap:Array(N).fill(true),cable:Array(N).fill(true),attack:false,malware:false,overload:false,intruder:false,virus:false,power:true,loop:false,rogue:false,ransom:false,phish:false,bw:false,isp2:true,dns:false,scan:false,brute:false,dhcp:false,upslow:false,idf:[true,true,true,true,true],acfail:false});
 let state=fresh(),scenario='normal',upsMin=30,dhcpT=0,srvTemp=22;
 function nearestUp(i){let b=-1,bd=1e9;const fi=ap[i].floor;ap.forEach((a,j)=>{if(!a.up||j===i)return;if(fi>0&&a.floor!==fi)return;let d=a.pos.distanceTo(ap[i].pos);if(a.outdoor)d+=30;if(d<bd){bd=d;b=j;}});return b;}
-function apply(){const S=state;const internet=S.fw&&(S.isp1||S.isp2);const viaISP2=!S.isp1&&S.isp2;
+function apply(){const S=state;{const sd=$('scDD');if(sd&&sd.value!==scenario)sd.value=scenario;}const internet=S.fw&&(S.isp1||S.isp2);const viaISP2=!S.isp1&&S.isp2;
 ap.forEach((a,i)=>{a.up=S.sw&&S.idf[a.floor||1]&&S.cable[i]&&S.ap[i];a.boost=false;a.amber=false;});
 if(S.overload&&ap[IA.ov].up)ap[IA.ov].amber=true;
 devices.forEach(d=>{let srv=d.home;
@@ -878,7 +919,7 @@ upsLed.material.emissive.set(S.power?0x22dd55:0xffaa00);upsLed.material.emissive
 ap.forEach((a,i)=>{const range=a.outdoor?5.5:(a.boost?5:3.2);a.waves.forEach(w=>{const f=(T*0.45+w.userData.ph)%1,s=1+f*range;w.scale.set(s,s,s);w.position.y=a.pos.y-0.05-f*1.5;w.material.opacity=0.5*(1-f);w.material.color.set(a.amber?0xffb400:(a.boost?0x7be04a:0x22c4ff));});
 if(!S.cable[i]){const k=(Math.sin(T*6)+1)/2;if(S.loop&&i===IA.cable)a.cb.mat.emissive.setRGB(0.4+0.4*k,0.25+0.2*k,0);else a.cb.mat.emissive.setRGB(0.35+0.45*k,0.03,0.03);}
 if(a.rej>0){a.rej=Math.max(0,a.rej-dt*2);a.ringM.emissive.setRGB(0.2+0.8*a.rej,0.65*(1-a.rej),1-a.rej);}});
-bbUpdate(dt);chatUpdate(dt);prnUpdate(dt);cookUpdate(dt);
+bbUpdate(dt);chatUpdate(dt);fwImpact(dt);prnUpdate(dt);cookUpdate(dt);
 if(window._flag)window._flag.rotation.y=Math.sin(T*2)*0.15;XL.concat(XLM).forEach((m,i)=>{m.emissiveIntensity=Math.sin(T*3+i*1.3)>-0.2?1.3:0.15;});if(window._star)window._star.rotation.y+=dt*0.8;{const a=SNOW.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i+1]-=dt*(0.9+(i%7)*0.08);a[i]+=Math.sin(T+i)*dt*0.15;if(a[i+1]<0)a[i+1]=26;}SNOW.geometry.attributes.position.needsUpdate=true;}wUpdate(dt);
 {const SV=window._SRV,pw=S.power;const tgt=pw?(S.acfail?23:22):(S.upslow?29:27.5);srvTemp+=(tgt-srvTemp)*Math.min(1,dt*0.12);
 SV.CRAC.forEach((c,n)=>{const on=pw&&!(n===0&&S.acfail);c.disp.emissive.set(on?0x22cc77:(pw?0xff2a2a:0x111111));c.disp.emissiveIntensity=on?0.9:(pw?(Math.sin(T*6)>0?1.4:0.2):0.05);});
