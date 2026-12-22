@@ -25,7 +25,7 @@ header h1{font-size:clamp(24px,4vw,38px)}
 header p{margin:0;color:#c9d6f2;font-size:15px;flex-basis:100%}
 .tabs{display:flex;gap:6px}.tabs a{color:#c9d6f2;text-decoration:none;padding:8px 14px;border-radius:10px;font-size:15px;min-height:40px;display:inline-flex;align-items:center}.tabs a.on{background:#fff;color:#0a2a66;font-weight:500}
 </style>
-<header><div class="in"><h1>เดินชมอาคาร</h1><nav class="tabs"><a href="index.html">จำลองเหตุการณ์</a><a href="walk.html" class="on">เดินชมอาคาร</a></nav><p>คลิกในฉากเพื่อล็อกเมาส์ · W A S D เดิน · เมาส์มองรอบ · Shift วิ่ง · Space กระโดด · F สลับโหมดบิน (Space ขึ้น / C ลง) · Esc ปลดเมาส์ · เล็งเป้ากลางจอที่ AP สาย LAN ตู้ Rack Firewall Switch หรือเครื่องผู้ใช้แล้วคลิกเพื่อดูข้อมูลและจำลองเหตุการณ์ · บนมือถือใช้ปุ่มลูกศรและลากนิ้วเพื่อหันมอง</p></div></header>
+<header><div class="in"><h1>เดินชมอาคาร</h1><nav class="tabs"><a href="index.html">จำลองเหตุการณ์</a><a href="walk.html" class="on">เดินชมอาคาร</a></nav><p>คลิกในฉากเพื่อล็อกเมาส์ · W A S D เดิน · เมาส์มองรอบ · Shift วิ่ง · Space กระโดด · F สลับโหมดบิน (Space ขึ้น / C ลง) · E ขึ้น/ลงรถ (W/S เร่ง A/D เลี้ยว Space เบรก) · Esc ปลดเมาส์ · เล็งเป้ากลางจอที่ AP สาย LAN ตู้ Rack Firewall Switch หรือเครื่องผู้ใช้แล้วคลิกเพื่อดูข้อมูลและจำลองเหตุการณ์ · บนมือถือใช้ปุ่มลูกศรและลากนิ้วเพื่อหันมอง</p></div></header>
 
 <style>
 .stage{position:relative;background:light-dark(#e9edf2,#12161c)}
@@ -55,16 +55,16 @@ header p{margin:0;color:#c9d6f2;font-size:15px;flex-basis:100%}
 <div class="selrow"><span class="hint">เลือกได้สูงสุด 2 ห้อง ห้องที่ไม่ได้เลือกจะซ่อน</span></div>
 <div class="selrow" style="display:none"><b>บทสนทนา</b><button id="aiB" class="aib">เปิด AI บทสนทนา</button><span class="hint" id="aiS">ตอนนี้ใช้บทสนทนาที่เขียนไว้ · เปิด AI ให้แต่งบทใหม่ตามสถานการณ์</span></div>
 </div>
-<style>.wbar{max-width:1240px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wbar b{font-size:14px;color:var(--mut);font-weight:500;margin-right:4px}.wbar button{display:none;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+<style>.wbar{max-width:1240px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wbar b{font-size:14px;color:var(--mut);font-weight:500;margin-right:4px}.wmini{position:absolute;left:12px;bottom:12px;width:min(260px,40vw);height:auto;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;z-index:4}.wbar button{display:none;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
 .xh{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;pointer-events:none}.xh::before,.xh::after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}.xh::before{left:8px;top:0;width:2px;height:18px}.xh::after{top:8px;left:0;height:2px;width:18px}
 .whud{position:absolute;right:12px;top:12px;background:rgba(14,17,22,.75);color:#fff;padding:6px 12px;border-radius:10px;font-size:14px}
 .pad{position:absolute;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,48px);gap:6px}.pad button{height:48px;border-radius:10px;border:0;background:rgba(14,17,22,.6);color:#fff;font-size:18px;touch-action:none}</style>
-<div class="wbar" id="wtp"><b>ไปที่</b><button data-t="c">หน้าอาคาร</button><button data-t="f1">ชั้น 1</button><button data-t="f2">ชั้น 2</button><button data-t="f3">ชั้น 3</button><button data-t="f4">ชั้น 4</button><button data-t="srv">ห้อง Server</button><button data-t="aud">หอประชุม</button><button data-t="kit">ห้องเรียนอาหาร</button><select class="dd" id="wtpDD" aria-label="ไปที่"><option value="c">หน้าอาคาร</option><option value="f1">ชั้น 1 โรงอาหาร</option><option value="f2">ชั้น 2 ห้องเรียน</option><option value="f3">ชั้น 3 ห้องคอม</option><option value="f4">ชั้น 4 ห้องคอม</option><option value="srv">ห้อง Server</option><option value="aud">หอประชุม</option><option value="kit">ห้องเรียนอาหาร</option></select></div><script>document.getElementById("wtpDD").onchange=e=>{const b=document.querySelector('#wtp button[data-t="'+e.target.value+'"]');if(b)b.click();e.target.blur();};</script>
+<div class="wbar" id="wtp"><b>ไปที่</b><button data-t="c">หน้าอาคาร</button><button data-t="f1">ชั้น 1</button><button data-t="f2">ชั้น 2</button><button data-t="f3">ชั้น 3</button><button data-t="f4">ชั้น 4</button><button data-t="srv">ห้อง Server</button><button data-t="aud">หอประชุม</button><button data-t="kit">ห้องเรียนอาหาร</button><button data-t="car">ที่จอดรถ</button><select class="dd" id="wtpDD" aria-label="ไปที่"><option value="c">หน้าอาคาร</option><option value="f1">ชั้น 1 โรงอาหาร</option><option value="f2">ชั้น 2 ห้องเรียน</option><option value="f3">ชั้น 3 ห้องคอม</option><option value="f4">ชั้น 4 ห้องคอม</option><option value="srv">ห้อง Server</option><option value="aud">หอประชุม</option><option value="kit">ห้องเรียนอาหาร</option><option value="car">ที่จอดรถ (ขับรถ)</option></select></div><script>document.getElementById("wtpDD").onchange=e=>{const b=document.querySelector('#wtp button[data-t="'+e.target.value+'"]');if(b)b.click();e.target.blur();};</script>
 <style>.xh.hot::before,.xh.hot::after{background:#ffd54a}.wtoast{display:none;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);max-width:min(720px,calc(100% - 200px));background:rgba(14,17,22,.88);color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;line-height:1.45}.whint{display:none;position:absolute;left:50%;top:calc(50% + 22px);transform:translateX(-50%);background:rgba(14,17,22,.8);color:#ffd54a;padding:4px 10px;border-radius:8px;font-size:13px;pointer-events:none;white-space:nowrap}</style>
 <div class="stage">
 <div id="wrap"></div>
 <div class="fwban" id="fwBan" role="alert"></div><div class="impact" id="impact"><h4 id="impT"></h4><div id="impB"></div></div>
-<div id="info" class="info"><button class="ix" id="infoX" aria-label="ปิด">×</button><div class="it" id="infoT"></div><div class="id" id="infoD"></div><table id="infoR"></table><div class="ib"><button id="infoA"></button></div></div>
+<div id="info" class="info"><button class="ix" id="infoX" aria-label="ปิด">×</button><div class="it" id="infoT"></div><div class="id" id="infoD"></div><table id="infoR"></table><div class="if" id="infoF"></div><div class="ib"><button id="infoA"></button></div></div>
 
 <div class="clk"><div><b id="clkT">08:00</b> <span id="clkP">เข้าแถว</span></div><div class="clkS" id="clkS"></div></div>
 <div class="wtoast" id="wtoast"></div><div class="whint" id="whint"></div><div class="xh"></div><div class="whud"><span id="wpos">ภายนอกอาคาร</span> · <span id="wmode">โหมดเดิน</span></div><div class="pad"><span></span><button data-k="KeyW" aria-label="เดินหน้า">▲</button><button data-k="fly" aria-label="สลับโหมดบิน">✈</button><button data-k="KeyA" aria-label="ซ้าย">◀</button><button data-k="Space" aria-label="กระโดดหรือขึ้น">⤒</button><button data-k="KeyD" aria-label="ขวา">▶</button><span></span><button data-k="KeyS" aria-label="ถอยหลัง">▼</button><button data-k="KeyC" aria-label="ลง">⤓</button></div>
@@ -104,8 +104,8 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-tem
 .bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.bar div{height:100%;transition:width .4s}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 .fwban{display:none;position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#c8102e;color:#fff;padding:9px 18px;border-radius:12px;font-size:15px;font-weight:600;box-shadow:0 6px 20px rgba(200,16,46,.45);z-index:5;max-width:calc(100% - 24px);text-align:center;animation:fwp 1.2s ease-in-out infinite}@keyframes fwp{50%{box-shadow:0 6px 30px rgba(255,60,60,.9)}}@media (prefers-reduced-motion:reduce){.fwban{animation:none}}
-.impact{display:none;position:absolute;right:12px;top:64px;width:min(300px,calc(100% - 24px));background:rgba(255,255,255,.97);color:#14213d;border-left:5px solid #c8102e;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.22);padding:12px 14px;z-index:5;font-size:13.5px;line-height:1.5}.impact h4{margin:0 0 6px;font-size:15px;color:#c8102e}.impact table{width:100%;border-collapse:collapse;margin:4px 0 8px}.impact td{padding:2px 0;border-top:1px solid #eceef3}.impact td:last-child{white-space:nowrap;padding-left:8px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.impact .x{color:#c8102e}.impact button{margin-top:8px;width:100%;min-height:38px;border:0;border-radius:10px;background:#14213d;color:#fff;font-size:14px;cursor:pointer;font-family:inherit}.impact .o{color:#1f8a4c}
-.info{display:none;position:absolute;left:12px;top:96px;width:min(330px,calc(100% - 24px));background:rgba(255,255,255,.97);color:#14213d;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:14px 16px;z-index:6;font-size:14px;line-height:1.5}.info .it{font-weight:700;font-size:17px;padding-right:26px}.info .id{color:#46546e;margin:4px 0 8px}.info table{width:100%;border-collapse:collapse}.info td{padding:3px 0;border-top:1px solid #e6e9ef;vertical-align:top}.info td:first-child{color:#6b778c;width:38%}.info .ib{margin-top:10px}.info .ib button{width:100%;min-height:40px;border-radius:10px;border:0;background:#c8102e;color:#fff;font-size:14px;cursor:pointer}.info .ib button.ok{background:#1f8a4c}.info .ix{position:absolute;right:8px;top:6px;border:0;background:none;font-size:22px;cursor:pointer;color:#46546e}.aib{min-height:36px;padding:4px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.aib.on{background:#0a5cff;color:#fff}
+.impact{display:none;position:absolute;right:12px;top:64px;width:min(300px,calc(100% - 24px));background:rgba(255,255,255,.97);color:#14213d;border-left:5px solid #c8102e;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.22);padding:12px 14px;z-index:5;font-size:13.5px;line-height:1.5}.impact h4{margin:0 0 6px;font-size:15px;color:#c8102e}.impact table{width:100%;border-collapse:collapse;margin:4px 0 8px}.impact td{padding:2px 0;border-top:1px solid #eceef3}.impact td:last-child{white-space:nowrap;padding-left:8px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.impact .x{color:#c8102e}.impact .ih{font-weight:700;margin:8px 0 2px;color:#14213d}.fwban.calm{animation:none}.impact button{margin-top:8px;width:100%;min-height:38px;border:0;border-radius:10px;background:#14213d;color:#fff;font-size:14px;cursor:pointer;font-family:inherit}.impact .o{color:#1f8a4c}
+.info{display:none;position:absolute;left:12px;top:96px;width:min(330px,calc(100% - 24px));background:rgba(255,255,255,.97);color:#14213d;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:14px 16px;z-index:6;font-size:14px;line-height:1.5}.info .it{font-weight:700;font-size:17px;padding-right:26px}.info .id{color:#46546e;margin:4px 0 8px}.info table{width:100%;border-collapse:collapse}.info td{padding:3px 0;border-top:1px solid #e6e9ef;vertical-align:top}.info td:first-child{color:#6b778c;width:38%}.info .ib{margin-top:10px}.info .if{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff4e5;color:#7a4300;font-size:13.5px}.info .ib button{width:100%;min-height:40px;border-radius:10px;border:0;background:#c8102e;color:#fff;font-size:14px;cursor:pointer}.info .ib button.ok{background:#1f8a4c}.info .ix{position:absolute;right:8px;top:6px;border:0;background:none;font-size:22px;cursor:pointer;color:#46546e}.aib{min-height:36px;padding:4px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.aib.on{background:#0a5cff;color:#fff}
 .inc{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.inc h3{font-size:15px;margin:10px 0 6px}
 #incT{width:100%;border-collapse:collapse;font-size:14px}#incT td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}#incT td:first-child{color:var(--mut);width:38%}
 .scroll{overflow-x:auto}.devs{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}.devs th{text-align:left;color:var(--mut);font-weight:500;padding:5px 6px;border-bottom:1px solid var(--line)}.devs td{padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -181,7 +181,7 @@ $('groups').innerHTML=order.map(g=>'<div class="grp"><h3>'+g+'</h3><div class="c
 const wrap=$('wrap');let W=wrap.clientWidth,H=wrap.clientHeight;
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(40,W/H,0.1,400);cam.position.set(24,30,62);
-const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.max(1.5,Math.min(devicePixelRatio,2)));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.setSize(W,H);
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.max(1.5,Math.min(devicePixelRatio,2)));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=0.95;r.setSize(W,H);
 r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.outputEncoding=THREE.sRGBEncoding;wrap.appendChild(r.domElement);$('loading').remove();
 const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.target.set(1,6,6);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI/2.1;ctl.minDistance=6;ctl.maxDistance=140;ctl.update();
 const hemi=new THREE.HemisphereLight(0xd6e9ff,0x8a9a70,0.75);scene.add(hemi);
@@ -195,6 +195,9 @@ const slabT=tileT('#e9e4da','#cdc5b6',4);slabT.repeat.set(16,7);
 const plasterT=tex(256,256,(g,w,h)=>noise(g,w,h,'#f3ead6',['#e9dfc7','#faf4e6'],3000,2),6,4);
 {const c=document.createElement('canvas');c.width=4;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#5d9be0');gr.addColorStop(0.55,'#a9cdf0');gr.addColorStop(1,'#e6f1fa');g.fillStyle=gr;g.fillRect(0,0,4,256);const st=new THREE.CanvasTexture(c);st.encoding=THREE.sRGBEncoding;scene.background=st;}
 scene.fog=new THREE.Fog(0xdde9f4,90,190);
+{const es=new THREE.Scene();const sg=new THREE.SphereGeometry(50,32,16);const cc=document.createElement('canvas');cc.width=8;cc.height=256;const g2=cc.getContext('2d');const gr2=g2.createLinearGradient(0,0,0,256);gr2.addColorStop(0,'#8fbef0');gr2.addColorStop(0.48,'#eaf3fb');gr2.addColorStop(0.52,'#b8b2a4');gr2.addColorStop(1,'#6f7a62');g2.fillStyle=gr2;g2.fillRect(0,0,8,256);const et=new THREE.CanvasTexture(cc);
+es.add(new THREE.Mesh(sg,new THREE.MeshBasicMaterial({map:et,side:THREE.BackSide})));const sun=new THREE.Mesh(new THREE.SphereGeometry(5,16,8),new THREE.MeshBasicMaterial({color:0xffffff}));sun.position.set(20,35,25);es.add(sun);
+const pm=new THREE.PMREMGenerator(r);scene.environment=pm.fromScene(es,0.04).texture;pm.dispose();hemi.intensity=0.5;}
 const dl=new THREE.DirectionalLight(0xfff0d8,0.95);dl.position.set(14,40,20);dl.castShadow=true;dl.shadow.mapSize.set(4096,4096);
 Object.assign(dl.shadow.camera,{left:-36,right:40,top:42,bottom:-42,far:150});dl.shadow.bias=-0.0005;scene.add(dl);
 const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.05},o));
@@ -648,7 +651,7 @@ bad:[['เน็ตหลุดหรือเปล่า เข้าเว็
 fix:[['เมื่อกี้ได้ยินว่าอุปกรณ์มีปัญหา','แต่ของฉันยังใช้ได้ปกตินะ','ระบบสลับให้อัตโนมัติมั้ง'],['เน็ตกระตุกแป๊บหนึ่ง','ตอนนี้กลับมาแล้ว','ดีที่มีตัวสำรอง']]};
 const BAG={};function nextDlg(cat){if(AIQ.length){const k=AIQ.findIndex(d=>d.place===cat||d.place==='any'||cat==='bad'||cat==='fix');if(k>=0)return AIQ.splice(k,1)[0].lines;}
 const src=DLG[cat]||DLG.any;if(!BAG[cat]||!BAG[cat].length){BAG[cat]=src.map((_,i)=>i).sort(()=>Math.random()-0.5);}return src[BAG[cat].pop()];}
-function mood(){if(!state.fw||!state.sw||!(state.isp1||state.isp2))return 'bad';const sc=SC[scenario];if(!sc||scenario==='normal')return '';return sc.lv===2?'bad':'fix';}
+function mood(){if(!state.fw||!state.sw||!(state.isp1||state.isp2)||(incImpact.m&&incImpact.m.sev==='bad'))return 'bad';const sc=SC[scenario];if(!sc||scenario==='normal')return '';return sc.lv===2?'bad':'fix';}
 /* ===== AI บทสนทนา (ใช้ได้เมื่อเปิดในหน้า Claude) ===== */
 const AIQ=[];let AI=null,aiOn=false,aiBusy=false,aiLast=-1e9,aiSc='';
 function aiStatus(t){const e=$('aiS');if(e)e.textContent=t;}
@@ -719,22 +722,69 @@ const hat=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.42,14),M(0xc8102e));hat.po
 const brd=new THREE.Mesh(new THREE.SphereGeometry(0.17,14,10),M(0xffffff));brd.scale.set(1,1.2,0.6);brd.position.set(0,1.72,0.1);g.add(brd);santa.d.user='ซานตาคลอส (กิจกรรมคริสต์มาส)';}}
 {const fl=[0xff4d6d,0xffd166,0xf72585,0xffffff,0x9b5de5];for(let x=-14;x<=13;x+=3.2){if(x>9&&x<12.5)continue;box(2.6,0.35,0.7,M(0x7a5a3c),x,0.18,31.3);for(let q=0;q<14;q++){const b=new THREE.Mesh(new THREE.SphereGeometry(0.07,6,5),M(fl[q%5]));b.position.set(x-1.2+q*0.18,0.42+Math.random()*0.08,31.3+(q%2?0.15:-0.15));scene.add(b);}}}
 {const pv=tileT('#cfc8bb','#b9b1a3',2);pv.repeat.set(2,12);box(2.2,0.04,16,M(0xffffff,{map:pv,roughness:.8}),11.1,0.0,25.2);for(let z=21.5;z<29;z+=3.5){cyl(0.05,0.06,3.2,M(0x2b3038,{metalness:.6}),10.2,1.6,z,scene,8);const lp=new THREE.Mesh(new THREE.SphereGeometry(0.2,12,10),M(0xfff6d8,{emissive:0xffe9a8,emissiveIntensity:1}));lp.position.set(10.2,3.3,z);scene.add(lp);}}
-const NOI=(()=>{const c=document.createElement('canvas');c.width=256;c.height=96;const g=c.getContext('2d');g.fillStyle='#c8102e';g.beginPath();g.roundRect?g.roundRect(4,4,248,88,40):g.rect(4,4,248,88);g.fill();g.strokeStyle='#fff';g.lineWidth=6;g.stroke();g.fillStyle='#fff';g.font='700 44px Anuphan, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('✕ ไม่มีเน็ต',128,50);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return new THREE.SpriteMaterial({map:t,depthTest:false});})();
-const NOS=[];let fwFx=null;
-function fwImpact(dt){const down=!state.fw,ban=$('fwBan'),box_=$('impact');if(!down){if(fwFx&&fwFx.on){fwFx.on=false;fwFx.g.visible=false;NOS.forEach(x=>x.visible=false);ban.style.display=box_.style.display='none';}return;}
-if(!fwFx){const g=new THREE.Group();scene.add(g);const halo=new THREE.Mesh(new THREE.SphereGeometry(1.1,24,18),new THREE.MeshBasicMaterial({color:0xff2020,transparent:true,opacity:.35,depthWrite:false}));halo.position.set(20.5,2.75,-4.3);g.add(halo);
-const beam=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,14,12,1,true),new THREE.MeshBasicMaterial({color:0xff3030,transparent:true,opacity:.45,depthWrite:false,side:THREE.DoubleSide}));beam.position.set(20.5,11,-4.3);g.add(beam);
-const lb=label('Firewall เสีย · ตัดอินเทอร์เน็ตทั้งวิทยาลัย',20.5,18.6,-4.3,'rgba(200,16,46,0.95)',1.1,900);lb.userData.keep=true;g.add(lb);
-const isp=label('อินเทอร์เน็ตเข้าไม่ได้ ✕',24.5,7.2,-4.3,'rgba(200,16,46,0.95)',.8,620);isp.userData.keep=true;g.add(isp);fwFx={g,halo,beam,on:false,t:0};}
-if(!fwFx.on){fwFx.on=true;fwFx.g.visible=true;fwFx.t=0;}fwFx.t+=dt;const pu=0.5+0.5*Math.sin(fwFx.t*5);fwFx.halo.scale.setScalar(1+pu*0.35);fwFx.halo.material.opacity=0.2+pu*0.3;fwFx.beam.material.opacity=0.25+pu*0.35;
-const devs=devices.filter(d=>d.type!=='ปริ้นเตอร์');while(NOS.length<devs.length){const sp=new THREE.Sprite(NOI);sp.scale.set(0.9,0.34,1);sp.renderOrder=11;scene.add(sp);NOS.push(sp);}
-const camP=cam.position;devs.forEach((d,i)=>{const sp=NOS[i];const wp=d.pos;sp.position.set(wp.x,wp.y+(d.walker?1.1:0.55),wp.z);const show=vis(d.grp)&&(!window.WALK||sp.position.distanceTo(camP)<16);sp.visible=show&&(Math.sin(fwFx.t*3+i)>-0.6);});for(let i=devs.length;i<NOS.length;i++)NOS[i].visible=false;
-if((fwImpact.u=(fwImpact.u||0)+dt)>0.8||ban.style.display!=='block'){fwImpact.u=0;const per=[0,0,0,0,0],outd={aud:0,kit:0,court:0};devs.forEach(d=>{const a=ap[d.srv>=0?d.srv:0];const f=a?a.floor:0;if(f)per[f]++;else per[0]++;});
-ban.textContent='⚠ Firewall เสีย — ทุกเครื่องออกอินเทอร์เน็ตไม่ได้ · ได้รับผลกระทบ '+devs.length+' เครื่อง';ban.style.display='block';
-document.getElementById('impT').textContent='ผลกระทบเมื่อ Firewall เสีย';const B=document.getElementById('impB');B.innerHTML='';
-const t1=document.createElement('table');[['ชั้น 1 (โรงอาหาร)',per[1]],['ชั้น 2 (ห้องเรียน)',per[2]],['ชั้น 3 (ห้องคอม)',per[3]],['ชั้น 4 (ห้องคอม)',per[4]],['นอกอาคาร หอประชุม ห้องเรียนอาหาร สนามบาส',per[0]]].forEach(([k,v])=>{const r=t1.insertRow();r.insertCell().textContent=k;r.insertCell().textContent=v+' เครื่อง';});B.appendChild(t1);
-const add=(cls,txt)=>{const d=document.createElement('div');d.className=cls;d.textContent=txt;B.appendChild(d);};
-add('x','✕ เปิดเว็บไซต์ อีเมล ระบบส่งงานออนไลน์ไม่ได้');add('x','✕ สแกนจ่ายเงิน QR ที่โรงอาหารไม่ได้');add('x','✕ วิดีโอคอล คลาวด์ และ AI ใช้ไม่ได้');add('o','✓ WiFi ภายในยังเชื่อมต่อได้');add('o','✓ ปริ้นเตอร์และไฟล์ในวิทยาลัยยังใช้ได้');if(!window.WALK){const bt=document.createElement('button');bt.textContent='ดู Firewall ในห้อง Server';bt.onclick=()=>{selRooms=['srv'];mode='rooms';applyVis();};B.appendChild(bt);}box_.style.display='block';}}
+/* ===== ผลกระทบของทุกเหตุการณ์: อะไรเสีย กระทบอะไร ยังใช้อะไรได้ ===== */
+const mkTag=(txt,bg)=>{const c=document.createElement('canvas');c.width=300;c.height=96;const g=c.getContext('2d');g.font='700 40px Anuphan, sans-serif';const w=Math.min(292,g.measureText(txt).width+44);g.fillStyle=bg;g.beginPath();g.roundRect?g.roundRect((300-w)/2,4,w,88,40):g.rect((300-w)/2,4,w,88);g.fill();g.strokeStyle='#fff';g.lineWidth=6;g.stroke();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,150,50);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return new THREE.SpriteMaterial({map:t,depthTest:false});};
+const TAGS={net:mkTag('✕ ไม่มีเน็ต','#c8102e'),off:mkTag('✕ หลุด WiFi','#c8102e'),move:mkTag('↻ ย้าย AP','#d98200'),slow:mkTag('⏳ ช้าลง','#d98200'),virus:mkTag('⛔ ถูกกักกัน','#7b2cbf'),block:mkTag('🛡 ถูกบล็อก','#1f6fd1'),noip:mkTag('✕ ไม่ได้ IP','#c8102e')};
+const NOS=[];let BFX=null;
+const NET_LOST=['✕ เปิดเว็บไซต์ อีเมล ระบบส่งงานออนไลน์ไม่ได้','✕ สแกนจ่ายเงิน QR ที่โรงอาหารไม่ได้','✕ วิดีโอคอล คลาวด์ และ AI ใช้ไม่ได้'];
+const fl=()=>nm(evFloor,1);
+function impactModel(){const S=state,k=scenario;const apN=i=>'AP '+ap[i].name;
+const M_={
+isp:{sev:'warn',what:'สายอินเทอร์เน็ต ISP หลักหลุด',lost:['เน็ตสะดุดประมาณ 3 วินาทีตอนระบบสลับสาย'],ok:['ทุกเครื่องยังใช้เน็ตได้ผ่าน ISP สำรอง'],at:'srv'},
+bothisp:{sev:'bad',what:'อินเทอร์เน็ตหลุดทั้ง ISP หลักและสำรอง',lost:NET_LOST,ok:['WiFi ภายในยังเชื่อมต่อได้','ปริ้นเตอร์และไฟล์ในวิทยาลัยยังใช้ได้'],at:'srv'},
+dns:{sev:'ok',what:'DNS ของ ISP ล่ม',lost:[],ok:['ระบบเปลี่ยนไปใช้ DNS สำรองอัตโนมัติ','ผู้ใช้เปิดเว็บได้ตามปกติ'],at:'srv'},
+attack:{sev:'warn',what:'Firewall ถูกโจมตีแบบ DDoS',lost:['Firewall ทำงานหนักขึ้นระหว่างถูกโจมตี'],ok:['Firewall บล็อกทราฟฟิกโจมตีไว้','ผู้ใช้ยังใช้เน็ตได้ปกติ'],at:'fw'},
+scan:{sev:'ok',what:'มีคนจากภายนอกสแกนหาช่องโหว่',lost:[],ok:['Firewall บล็อก IP ที่สแกน','ผู้ใช้ไม่ได้รับผลกระทบ'],at:'fw'},
+malware:{sev:'ok',what:'มีคนพยายามโหลดไฟล์อันตราย',lost:['ดาวน์โหลดไฟล์นั้นไม่สำเร็จ (ถูกบล็อก)'],ok:['เครื่องไม่ติดไวรัส','คนอื่นใช้งานได้ปกติ'],at:'fw'},
+phish:{sev:'ok',what:'มีคนกดลิงก์เว็บหลอกลวง',lost:['เข้าเว็บหลอกลวงไม่ได้ (ถูกบล็อก)'],ok:['รหัสผ่านไม่ถูกขโมย','คนอื่นใช้งานได้ปกติ'],at:'fw'},
+fwdown:{sev:'bad',what:'Firewall เสีย',lost:NET_LOST,ok:['WiFi ภายในยังเชื่อมต่อได้','ปริ้นเตอร์และไฟล์ในวิทยาลัยยังใช้ได้'],at:'fw'},
+swdown:{sev:'bad',what:'Core Switch เสีย',lost:['AP ทุกตัวดับ ทุกเครื่องหลุด WiFi','ใช้เน็ตไม่ได้ และใช้ปริ้นเตอร์หรือไฟล์ภายในไม่ได้ด้วย'],ok:['อุปกรณ์อื่นไม่เสียหาย เปลี่ยน Switch แล้วกลับมาใช้ได้ทันที'],at:'sw'},
+cable:{sev:'warn',what:'สาย LAN ไป '+apN(IA.cable)+' ขาด',lost:[apN(IA.cable)+' ดับ เครื่องในบริเวณนั้นต้องย้ายไป AP ข้างเคียง','สัญญาณในบริเวณนั้นอ่อนลง อาจช้าลง'],ok:['ผู้ใช้ไม่หลุด ยังใช้เน็ตได้'],at:'ap',i:IA.cable},
+apfail:{sev:'warn',what:apN(IA.fail)+' เสีย',lost:['เครื่องในบริเวณนั้นต้องย้ายไป AP ข้างเคียง','สัญญาณในบริเวณนั้นอ่อนลง อาจช้าลง'],ok:['ผู้ใช้ไม่หลุด ยังใช้เน็ตได้'],at:'ap',i:IA.fail},
+apout:{sev:'warn',what:'AP สนามบาสเสีย',lost:['มือถือที่สนามบาสต้องย้ายไป AP ที่อยู่ใกล้','สัญญาณที่สนามอ่อนลง'],ok:['ยังใช้เน็ตได้ ไม่หลุด'],at:'ap',i:outI},
+overload:{sev:'warn',what:apN(IA.ov)+' มีผู้ใช้หนาแน่นเกิน',lost:['เน็ตในบริเวณนั้นช้าลง'],ok:['ระบบย้ายบางเครื่องไป '+apN(IA.ovTo)+' ให้อัตโนมัติ'],at:'ap',i:IA.ov},
+intruder:{sev:'ok',what:'คนนอกพยายามต่อ WiFi ชั้น '+evFloor,lost:[],ok:['คนนอกต่อ WiFi ไม่สำเร็จ','ผู้ใช้ไม่ได้รับผลกระทบ'],at:'ap',i:IA.intr},
+brute:{sev:'ok',what:'มีคนเดารหัส WiFi ชั้น '+evFloor,lost:[],ok:['ระบบล็อกเครื่องที่เดารหัส','ผู้ใช้ไม่ได้รับผลกระทบ'],at:'ap',i:IA.intr},
+rogue:{sev:'warn',what:'มี WiFi ปลอมชื่อเหมือนของจริงที่ชั้น '+evFloor,lost:['คนที่เผลอต่อ WiFi ปลอมเสี่ยงถูกดักข้อมูล'],ok:['ระบบตรวจพบและบล็อก AP ปลอม'],at:'ap',i:IA.intr},
+virus:{sev:'warn',what:'เครื่อง '+(virusDev?virusDev.code:'')+' ติดไวรัส',lost:['เครื่องนี้ถูกตัดออกจากเครือข่าย (กักกัน)','เจ้าของเครื่องใช้เน็ตไม่ได้จนกว่าจะล้างเครื่อง'],ok:['เครื่องอื่นไม่ติด ใช้งานได้ปกติ'],at:'dev'},
+ransom:{sev:'warn',what:'เครื่อง '+(virusDev?virusDev.code:'')+' ติด Ransomware',lost:['เครื่องนี้ถูกกักกัน ไฟล์ในเครื่องอาจถูกล็อก'],ok:['ไฟล์บนเครื่องอื่นปลอดภัย','คนอื่นใช้งานได้ปกติ'],at:'dev'},
+bw:{sev:'warn',what:'มีคนโหลดไฟล์หนักใน'+fl(),lost:['เน็ตในห้องช้าลงระหว่างที่มีคนโหลดหนัก'],ok:['ระบบจำกัดความเร็วเครื่องนั้น คนอื่นกลับมาเร็วปกติ'],at:'dev'},
+loop:{sev:'warn',what:'เกิด Loop ที่'+fl(),lost:['ข้อมูลวนซ้ำ เน็ตในห้องสะดุด'],ok:['Switch ปิดพอร์ตที่วนให้อัตโนมัติ','ห้องอื่นไม่ได้รับผลกระทบ'],at:'ap',i:IA.cable},
+power:{sev:'warn',what:'ไฟดับทั้งอาคาร',lost:['ไฟส่องสว่างและแอร์ในอาคารดับ','แอร์ห้อง Server ไม่ได้ต่อ UPS อุณหภูมิจะค่อย ๆ สูงขึ้น'],ok:['UPS จ่ายไฟให้ Firewall, Switch และ AP เน็ตยังใช้ได้'],at:'srv'},
+upslow:{sev:'bad',what:'ไฟดับนานจน UPS ใกล้หมด',lost:['ระบบปิด Firewall และ Switch อย่างปลอดภัย','ทุกเครื่องหลุดและไม่มีเน็ต'],ok:['อุปกรณ์ไม่เสียหายจากไฟดับกะทันหัน'],at:'srv'},
+dhcp:{sev:'warn',what:'IP ของ'+nm(evFloor,2)+' เต็ม',lost:['เครื่องที่เพิ่งเข้ามาได้ IP ไม่ได้ จึงต่อ WiFi ไม่ได้'],ok:['เครื่องที่ต่ออยู่แล้วใช้ได้ปกติ','ระบบขยายวง IP ให้'],at:'ap',i:IA.ov},
+idfdown:{sev:'bad',what:'Switch ในตู้ Rack ชั้น '+evFloor+' เสีย',lost:['AP ทุกตัวในชั้น '+evFloor+' ดับ','เครื่องในชั้นนี้หลุด WiFi ใช้เน็ตไม่ได้'],ok:['ชั้นอื่นใช้งานได้ปกติ'],at:'idf'},
+acfail:{sev:'warn',what:'แอร์ห้อง Server (CRAC-1) เสีย',lost:['อุณหภูมิห้อง Server สูงขึ้นเล็กน้อย'],ok:['CRAC-2 ทำงานแทน','ผู้ใช้ไม่ได้รับผลกระทบ'],at:'srv'}};
+if(k!=='custom')return M_[k]||null;
+const lost=[],okL=[],what=[];let sev='ok',at=null,ii=0;
+if(!S.fw){what.push('Firewall');lost.push(...NET_LOST);sev='bad';at='fw';}
+if(!S.sw){what.push('Core Switch');lost.push('AP ทุกตัวดับ ทุกเครื่องหลุด WiFi');sev='bad';at=at||'sw';}
+S.idf.forEach((v,f)=>{if(!v&&f){what.push('ตู้ Rack ชั้น '+f);lost.push('AP ชั้น '+f+' ดับ เครื่องในชั้นนี้หลุด');sev='bad';if(!at){at='idf';}}});
+ap.forEach((a,i)=>{if(!S.ap[i]||!S.cable[i]){what.push(!S.ap[i]?'AP '+a.name:'สาย LAN ของ AP '+a.name);const mv=devices.filter(d=>d.home===i&&!d.walker);const off=mv.filter(d=>d.srv<0).length;lost.push(off?'AP '+a.name+' ดับ มี '+off+' เครื่องหลุด':'AP '+a.name+' ดับ เครื่องในบริเวณนั้นย้ายไป AP ข้างเคียง อาจช้าลง');if(sev==='ok')sev=off?'bad':'warn';if(!at){at='ap';ii=i;}}});
+if(S.virus){what.push('เครื่อง '+virusDev.code+' ติดไวรัส');lost.push('เครื่อง '+virusDev.code+' ถูกกักกัน ใช้เน็ตไม่ได้');if(sev==='ok')sev='warn';at=at||'dev';}
+if(!what.length)return null;if(S.fw&&S.sw)okL.push('อินเทอร์เน็ตของวิทยาลัยยังใช้ได้');if(!S.fw&&S.sw)okL.push('WiFi ภายใน ปริ้นเตอร์ และไฟล์ในวิทยาลัยยังใช้ได้');
+return{sev,what:what.join(' + ')+' เสีย',lost,ok:okL,at,i:ii};}
+function atPos(m){if(!m)return null;if(m.at==='fw')return V(20.5,2.75,-4.3);if(m.at==='sw')return V(20.5,2.25,-4.3);if(m.at==='srv')return V(19.5,2.4,-2.5);if(m.at==='ap'&&ap[m.i])return ap[m.i].pos.clone();if(m.at==='idf'){const f=scenario==='custom'?state.idf.findIndex((v,f)=>f&&!v):evFloor;return V(13.05,FY(Math.max(1,f))+1,-3.4);}if(m.at==='dev'&&virusDev)return virusDev.pos.clone();return null;}
+function atFocus(m){if(!m)return;if(['fw','sw','srv'].includes(m.at)){selRooms=['srv'];mode='rooms';}else if(m.at==='ap'&&ap[m.i]){const g=ap[m.i].grp;if(RM.some(r=>r.k===g)){selRooms=[g];mode='rooms';}else{mode='floor';selFloor=ap[m.i].floor||1;}}else if(m.at==='dev'&&virusDev&&RM.some(r=>r.k===virusDev.grp)){selRooms=[virusDev.grp];mode='rooms';}else{mode='floor';selFloor=evFloor;}applyVis();}
+function devTags(){const S=state,out=[];const netDown=!S.fw||!(S.isp1||S.isp2)||scenario==='upslow'||scenario==='bothisp';
+devices.forEach(d=>{if(d.type==='ปริ้นเตอร์'&&(netDown&&d.srv>=0))return;let t=null;
+if(d.srv<0)t=scenario==='dhcp'?'noip':'off';else if(S.virus&&d===virusDev||((scenario==='virus'||scenario==='ransom')&&d===virusDev))t='virus';else if(netDown)t='net';else if((scenario==='malware'||scenario==='phish')&&d===virusDev)t='block';else if(scenario==='bw'&&d.home===IA.cable&&!d.walker)t='slow';else if(scenario==='overload'&&d.home===IA.ov&&!d.walker)t=d.srv!==d.home?'move':'slow';else if(scenario==='loop'&&d.home===IA.cable&&!d.walker)t='slow';else if(d.srv!==d.home&&!d.walker)t='move';
+if(t)out.push([d,t]);});return out;}
+function incImpact(dt){const ban=$('fwBan'),box_=$('impact');if((incImpact.u=(incImpact.u||0)+dt)<0.6&&incImpact.m!==undefined){animImpact(dt);return;}incImpact.u=0;
+const m=impactModel();incImpact.m=m;if(!m){ban.style.display=box_.style.display='none';if(BFX)BFX.g.visible=false;NOS.forEach(x=>x.visible=false);incImpact.tags=[];return;}
+incImpact.tags=devTags();const col=m.sev==='bad'?'#c8102e':m.sev==='warn'?'#c76b00':'#1f7a4d';const nBad=incImpact.tags.filter(x=>x[1]==='net'||x[1]==='off'||x[1]==='noip'||x[1]==='virus').length,nWarn=incImpact.tags.length-nBad;
+ban.style.background=col;ban.textContent=(m.sev==='bad'?'⚠ ':m.sev==='warn'?'⚠ ':'✓ ')+m.what+' — '+(nBad?'ใช้งานไม่ได้ '+nBad+' เครื่อง':m.sev==='ok'?'ระบบรับมือได้ ผู้ใช้ไม่ได้รับผลกระทบ':'ผู้ใช้ยังใช้งานได้')+(nWarn?' · ได้รับผลกระทบบางส่วน '+nWarn+' เครื่อง':'');ban.style.display='block';ban.classList.toggle('calm',m.sev!=='bad');
+box_.style.borderLeftColor=col;const T=$('impT');T.textContent='อะไรเสีย: '+m.what;T.style.color=col;const B=$('impB');B.innerHTML='';
+const add=(cls,txt)=>{const d=document.createElement('div');d.className=cls;d.textContent=txt;B.appendChild(d);};const h=t=>{const e=document.createElement('div');e.className='ih';e.textContent=t;B.appendChild(e);};
+h('ผลกระทบ');if(m.lost.length)m.lost.forEach(t=>add('x',t.startsWith('✕')?t:'✕ '+t));else add('o','✓ ไม่มีผลกระทบต่อผู้ใช้');
+if(incImpact.tags.length){const per={};incImpact.tags.forEach(([d])=>{const a=ap[d.home>=0?d.home:0];const key=d.walker?'คนที่กำลังเดิน':a&&a.floor?'ชั้น '+a.floor:'นอกอาคาร';per[key]=(per[key]||0)+1;});const t1=document.createElement('table');Object.keys(per).sort().forEach(kk=>{const r=t1.insertRow();r.insertCell().textContent=kk;r.insertCell().textContent=per[kk]+' เครื่อง';});B.appendChild(t1);}
+if(m.ok.length){h('ยังใช้ได้');m.ok.forEach(t=>add('o','✓ '+t));}
+if(!window.WALK&&atPos(m)){const bt=document.createElement('button');bt.textContent='ไปดูจุดที่เสีย';bt.onclick=()=>atFocus(m);B.appendChild(bt);}box_.style.display='block';
+const p=atPos(m);if(!BFX){const g=new THREE.Group();scene.add(g);const halo=new THREE.Mesh(new THREE.SphereGeometry(0.9,24,18),new THREE.MeshBasicMaterial({color:0xff2020,transparent:true,opacity:.35,depthWrite:false}));g.add(halo);const beam=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.14,12,12,1,true),new THREE.MeshBasicMaterial({color:0xff3030,transparent:true,opacity:.4,depthWrite:false,side:THREE.DoubleSide}));beam.position.y=6;g.add(beam);BFX={g,halo,beam,t:0};}
+if(p&&m.sev!=='ok'){BFX.g.visible=true;BFX.g.position.copy(p);const c=m.sev==='bad'?0xff2020:0xff9a1f;BFX.halo.material.color.setHex(c);BFX.beam.material.color.setHex(c);}else BFX.g.visible=false;animImpact(dt);}
+function animImpact(dt){const m=incImpact.m;if(!m)return;if(BFX&&BFX.g.visible){BFX.t+=dt;const pu=0.5+0.5*Math.sin(BFX.t*5);BFX.halo.scale.setScalar(1+pu*0.4);BFX.halo.material.opacity=0.2+pu*0.3;BFX.beam.material.opacity=0.2+pu*0.3;}
+const tags=incImpact.tags||[];while(NOS.length<tags.length){const sp=new THREE.Sprite(TAGS.net);sp.scale.set(0.95,0.3,1);sp.renderOrder=11;scene.add(sp);NOS.push(sp);}const camP=cam.position,tt=T;
+tags.forEach(([d,t],i)=>{const sp=NOS[i];sp.material=TAGS[t];const wp=d.pos;sp.position.set(wp.x,wp.y+(d.walker?1.1:0.55),wp.z);sp.visible=vis(d.grp)&&(!window.WALK||sp.position.distanceTo(camP)<16)&&(Math.sin(tt*3+i)>-0.7);});for(let i=tags.length;i<NOS.length;i++)NOS[i].visible=false;}
 capture('f4s',()=>{const R=TOP+0.05,pm=M(0x1e3a5f,{metalness:.55,roughness:.2}),fr=M(0xb8bec6,{metalness:.7,roughness:.35});
 box(28.5,0.1,12.8,M(0xbfc4c9,{roughness:.9}),-0.75,R,-0.5);
 for(let i=0;i<4;i++)for(let j=0;j<2;j++){const g=new THREE.Group();g.position.set(-11+i*3.4,R+0.75,-5.2+j*2.3);g.rotation.x=-0.3;scene.add(g);box(3,0.05,1.9,pm,0,0,0,g);for(let q=-1;q<=1;q++)box(0.03,0.06,1.9,fr,q*1.0,0.01,0,g);cyl(0.04,0.04,0.9,fr,-1.3,-0.4,0.6,g,6);cyl(0.04,0.04,0.9,fr,1.3,-0.4,0.6,g,6);}
@@ -754,6 +804,15 @@ box(31,0.06,1.4,stoneM,-0.75,0.0,7.55);
 [[-17,7,2.2,30],[19,7,2.2,30]].forEach(([x,z,w,d])=>{box(w,0.05,d,stoneM,x,-0.06,z+d/2-8);});
 for(let z=-6;z<=28;z+=4)[-17.6,19.6].forEach(x=>{cyl(0.05,0.06,3.4,charM,x,1.7,z,scene,8);box(0.5,0.12,0.5,charM,x,3.42,z);box(0.36,0.05,0.36,M(0xfff3d0,{emissive:0xffe5a8,emissiveIntensity:1}),x,3.34,z);});
 [[-12.5,18.2],[-12.5,30],[10.8,30]].forEach(([x,z])=>{box(1.8,0.45,0.9,stoneM,x,0.22,z);box(1.6,0.3,0.7,greenM,x,0.6,z);});}
+const CAR=(()=>{const g=new THREE.Group();g.position.set(6,-0.1,35);g.rotation.y=Math.PI/2;scene.add(g);
+const paint=new THREE.MeshStandardMaterial({color:0xb3121f,metalness:.6,roughness:.28}),dark=M(0x1c1f24,{roughness:.6}),gl=new THREE.MeshStandardMaterial({color:0x1d2a36,metalness:.4,roughness:.08,transparent:true,opacity:.85}),chrome=M(0xd7dbe0,{metalness:.9,roughness:.2});
+const b1=box(1.8,0.55,4.3,paint,0,0.62,0,g);const b2=box(1.6,0.5,2.2,gl,0,1.15,0.25,g);box(1.62,0.06,2.0,paint,0,1.42,0.3,g);box(1.84,0.18,4.36,dark,0,0.36,0,g);
+[-1,1].forEach(sd=>{box(0.06,0.42,1.0,paint,sd*0.8,1.14,1.1,g);box(0.04,0.4,2.1,gl,sd*0.81,1.14,0.25,g);box(0.12,0.08,0.18,dark,sd*0.95,1.05,-0.55,g);});
+box(1.7,0.12,0.12,chrome,0,0.55,-2.17,g);box(1.7,0.12,0.12,chrome,0,0.55,2.17,g);box(1.2,0.18,0.04,dark,0,0.72,-2.16,g);
+const hl=M(0xffffff,{emissive:0xfff3c4,emissiveIntensity:1.2});[-0.62,0.62].forEach(x=>{box(0.36,0.14,0.05,hl,x,0.78,-2.16,g);box(0.36,0.12,0.05,M(0xff2a2a,{emissive:0xff1a1a,emissiveIntensity:.9}),x,0.8,2.16,g);});
+const plate=label('ทดลองขับ',0,0.55,2.22,'rgba(255,255,255,0.95)',.35,300);plate.material.depthTest=true;g.add(plate);
+const wheels=[];[[-0.82,-1.35],[0.82,-1.35],[-0.82,1.35],[0.82,1.35]].forEach(([x,z],i)=>{const w=new THREE.Group();w.position.set(x,0.42,z);g.add(w);const t=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.28,22),dark);t.rotation.z=Math.PI/2;w.add(t);const rim=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.24,0.3,12),chrome);rim.rotation.z=Math.PI/2;w.add(rim);wheels.push(w);});
+g.traverse(o=>{if(o.isMesh){o.castShadow=true;}});return{g,wheels,speed:0,steer:0};})();
 const RM=[{k:'srv',n:'ห้อง Server',f:1,c:[19.5,0,-2.5]},{k:'f1r0',n:'โรงอาหาร',f:1,c:[2.25,0,-0.5]}];[2,3,4].forEach(k=>CX.forEach((cx,i)=>RM.push({k:'f'+k+'r'+i,n:(k>2?'คอม ':'')+(k*100+1+i),f:k,c:[cx,FY(k),-2.5]})));RM.push({k:'aud',n:'หอประชุม',f:0,c:[-10.75,0,12]},{k:'hall',n:'โถงกลางแจ้ง',f:0,c:[-0.4,0,12]},{k:'kit',n:'ห้องเรียนอาหาร',f:0,c:[11.3,0,12]},{k:'court',n:'สนามบาส',f:0,c:[-0.75,0,24.2]});
 $('roomsSel').innerHTML=RM.map(r=>'<button data-r="'+r.k+'">'+r.n+'</button>').join('');
 {const ro='<option value="">— ไม่เลือกห้อง —</option>'+RM.map(r=>'<option value="'+r.k+'">'+r.n+'</option>').join('');$('room1DD').innerHTML=ro;$('room2DD').innerHTML=ro.replace('ไม่เลือกห้อง','ห้องที่ 2 (ไม่บังคับ)');}
@@ -894,7 +953,8 @@ if(u.kind==='sw')return{t:'Core Switch',d:'สวิตช์หลักใน�
 if(u.kind==='idf')return{t:'ตู้ Rack ชั้น '+u.f,d:'สวิตช์ประจำชั้น รับสายจากห้อง Server แล้วแจกสาย LAN ไปยัง AP ในชั้นนี้',r:[['AP ที่ต่ออยู่',ap.filter(a=>a.floor===u.f).length+' ตัว'],['สถานะ',ST(state.idf[u.f])]],a:state.idf[u.f]?'จำลองตู้ Rack ล่ม':'กู้คืนตู้ Rack',ok:!state.idf[u.f]};
 if(u.kind==='dev'){const d=devices[u.i],inf=state.virus&&virusDev===d;return{t:d.type+' '+d.code,d:d.type==='ปริ้นเตอร์'?'เครื่องพิมพ์ใช้ร่วมกัน รับงานพิมพ์ผ่านเครือข่าย':'เครื่องของผู้ใช้ที่เชื่อมต่อ WiFi',r:[['ผู้ใช้',d.user],['IP',d.ip],['MAC',d.mac||'-'],['ที่อยู่',d.loc],['เชื่อมกับ',d.srv>=0&&ap[d.srv]?'AP '+ap[d.srv].name:'ไม่ได้เชื่อมต่อ'],['สถานะ',inf?'ติดไวรัส':'ปกติ']],a:inf?'กู้คืนเครื่องนี้':'จำลองเครื่องนี้ติดไวรัส',ok:inf};}
 return{t:'อุปกรณ์',d:'',r:[],a:'จำลอง',ok:false};}
-function showInfo(u){infoU=u;const I=infoOf(u);$('infoT').textContent=I.t;$('infoD').textContent=I.d;const tb=$('infoR');tb.innerHTML='';I.r.forEach(([k,v])=>{const tr=tb.insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=v;});const b=$('infoA');b.textContent=I.a;b.className=I.ok?'ok':'';$('info').style.display='block';}
+const IFX=u=>{if(u.kind==='ap'||u.kind==='cable'){const n=devices.filter(d=>d.home===u.i&&!d.walker).length;return 'เครื่องในบริเวณนี้ '+n+' เครื่องต้องย้ายไปใช้ AP ข้างเคียง สัญญาณอ่อนลงและอาจช้าลง';}if(u.kind==='fw')return 'ทุกเครื่องในวิทยาลัยออกอินเทอร์เน็ตไม่ได้ แต่ WiFi ภายในและปริ้นเตอร์ยังใช้ได้';if(u.kind==='sw')return 'AP ทุกตัวดับ ทุกเครื่องหลุด WiFi ใช้ทั้งเน็ตและระบบภายในไม่ได้';if(u.kind==='idf')return 'AP ทุกตัวในชั้น '+u.f+' ดับ เครื่องในชั้นนี้หลุด ชั้นอื่นยังใช้ได้';if(u.kind==='dev')return 'เครื่องนี้ถูกตัดออกจากเครือข่าย (กักกัน) เครื่องอื่นยังใช้ได้ปกติ';return '';};
+function showInfo(u){infoU=u;const I=infoOf(u);$('infoT').textContent=I.t;$('infoD').textContent=I.d;{const fx=$('infoF');const t=IFX(u);fx.textContent=t?(I.ok?'ตอนนี้เสียอยู่ · ผลกระทบ: ':'ถ้าเสีย จะกระทบ: ')+t:'';fx.style.display=t?'block':'none';}const tb=$('infoR');tb.innerHTML='';I.r.forEach(([k,v])=>{const tr=tb.insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=v;});const b=$('infoA');b.textContent=I.a;b.className=I.ok?'ok':'';$('info').style.display='block';}
 $('infoA').onclick=()=>{if(infoU)actU(infoU);};$('infoX').onclick=()=>{$('info').style.display='none';infoU=null;};
 r.domElement.addEventListener('pointermove',e=>{if(down)return;wrap.style.cursor=pick(e)?'pointer':'grab';});
 
@@ -919,7 +979,7 @@ upsLed.material.emissive.set(S.power?0x22dd55:0xffaa00);upsLed.material.emissive
 ap.forEach((a,i)=>{const range=a.outdoor?5.5:(a.boost?5:3.2);a.waves.forEach(w=>{const f=(T*0.45+w.userData.ph)%1,s=1+f*range;w.scale.set(s,s,s);w.position.y=a.pos.y-0.05-f*1.5;w.material.opacity=0.5*(1-f);w.material.color.set(a.amber?0xffb400:(a.boost?0x7be04a:0x22c4ff));});
 if(!S.cable[i]){const k=(Math.sin(T*6)+1)/2;if(S.loop&&i===IA.cable)a.cb.mat.emissive.setRGB(0.4+0.4*k,0.25+0.2*k,0);else a.cb.mat.emissive.setRGB(0.35+0.45*k,0.03,0.03);}
 if(a.rej>0){a.rej=Math.max(0,a.rej-dt*2);a.ringM.emissive.setRGB(0.2+0.8*a.rej,0.65*(1-a.rej),1-a.rej);}});
-bbUpdate(dt);chatUpdate(dt);fwImpact(dt);prnUpdate(dt);cookUpdate(dt);
+bbUpdate(dt);chatUpdate(dt);incImpact(dt);prnUpdate(dt);cookUpdate(dt);
 if(window._flag)window._flag.rotation.y=Math.sin(T*2)*0.15;XL.concat(XLM).forEach((m,i)=>{m.emissiveIntensity=Math.sin(T*3+i*1.3)>-0.2?1.3:0.15;});if(window._star)window._star.rotation.y+=dt*0.8;{const a=SNOW.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i+1]-=dt*(0.9+(i%7)*0.08);a[i]+=Math.sin(T+i)*dt*0.15;if(a[i+1]<0)a[i+1]=26;}SNOW.geometry.attributes.position.needsUpdate=true;}wUpdate(dt);
 {const SV=window._SRV,pw=S.power;const tgt=pw?(S.acfail?23:22):(S.upslow?29:27.5);srvTemp+=(tgt-srvTemp)*Math.min(1,dt*0.12);
 SV.CRAC.forEach((c,n)=>{const on=pw&&!(n===0&&S.acfail);c.disp.emissive.set(on?0x22cc77:(pw?0xff2a2a:0x111111));c.disp.emissiveIntensity=on?0.9:(pw?(Math.sin(T*6)>0?1.4:0.2):0.05);});
@@ -934,17 +994,39 @@ if(!S.power&&upsMin>1&&Math.random()<0.5){upsMin--;render();}}}
 let walkUpdate=null;
 function loop(now){const dt=Math.max(0,Math.min((now-last)/1000,0.05));last=now;if(!still)step(dt);else if(acc===0){acc=1;step(0.01);}if(walkUpdate)walkUpdate(dt);else ctl.update();r.render(scene,cam);requestAnimationFrame(loop);}
 setScenario('normal');applyVis();
+scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];ms.forEach(m=>{if(m.isMeshStandardMaterial)m.envMapIntensity=0.45;});});
 if(window.WALK){ctl.enabled=false;scene.traverse(o=>{if(o.isSprite){o.material.depthTest=true;o.scale.multiplyScalar(0.6);}});document.querySelectorAll('.sel,main,.legend').forEach(e=>e.style.display='none');
 const H2=()=>{const hh=document.querySelector('header').offsetHeight+document.querySelector('.wbar').offsetHeight;wrap.style.height=Math.max(380,innerHeight-hh)+'px';};H2();addEventListener('resize',H2);
 const walkerSet=new Set();walkers.forEach(w=>w.g.traverse(o=>walkerSet.add(o)));
 const SOLID=[];scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh||PKM.has(o)||walkerSet.has(o))return;const m=o.material;if(!m||(m.transparent&&m.opacity<0.06))return;const gt=o.geometry.type;if(gt==='RingGeometry'||gt==='TorusGeometry'||gt==='TubeGeometry')return;o.geometry.computeBoundingSphere();SOLID.push(o);});
 let near=SOLID;const pos=new THREE.Vector3(0,0,20),ray=new THREE.Raycaster(),DOWN=new THREE.Vector3(0,-1,0);let yaw=0,pitch=-0.05,vy=0,fly=false,ground=true,nearT=0;const keys={};
-const tv=new THREE.Vector3(),sph=new THREE.Sphere();
-function refreshNear(){near=SOLID.filter(o=>{if(!o.visible)return false;sph.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);return sph.center.distanceTo(pos)<sph.radius+4;});}
+const tv=new THREE.Vector3(),sph=new THREE.Sphere();let driving=false,smx=0,smz=0,bobT=0,mmT=0,camYawOff=0;const carSet=new Set();CAR.g.traverse(o=>carSet.add(o));
+function refreshNear(){const cp=driving?CAR.g.position:pos;near=SOLID.filter(o=>{if(!o.visible||(driving&&carSet.has(o)))return false;sph.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);return sph.center.distanceTo(cp)<sph.radius+(driving?8:4);});}
 function hitDist(o,d,len){ray.set(o,d);ray.far=len;const h=ray.intersectObjects(near,false);return h.length?h[0].distance:Infinity;}
 function groundAt(x,y,z){ray.set(tv.set(x,y+0.55,z),DOWN);ray.far=40;const h=ray.intersectObjects(near,false);for(const q of h){if(q.point.y<=y+0.55)return q.point.y;}return -0.12;}
-const setMode=()=>{$('wmode').textContent=fly?'โหมดบิน':'โหมดเดิน';};
-addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyF'){fly=!fly;vy=0;setMode();}if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();});
+const setMode=()=>{$('wmode').textContent=driving?'ขับรถ':fly?'โหมดบิน':'โหมดเดิน';};
+const nearCar=()=>!driving&&!fly&&pos.distanceTo(CAR.g.position)<3.6&&pos.y<1;
+function toggleCar(){if(driving){driving=false;const h=CAR.g.rotation.y;pos.set(CAR.g.position.x-Math.cos(h)*1.8,0,CAR.g.position.z+Math.sin(h)*1.8);yaw=h;CAR.speed=0;vy=0;}else if(nearCar()){driving=true;camYawOff=0;fly=false;}setMode();refreshNear();}
+const mm=document.createElement('canvas');mm.width=360;mm.height=300;mm.className='wmini';mm.setAttribute('aria-label','แผนที่ย่อ');wrap.parentElement.appendChild(mm);
+const mmx=x=>(x+23)*7.4,mmz=z=>(z+9.5)*5.4;
+function drawMini(){const g=mm.getContext('2d');g.clearRect(0,0,360,300);g.fillStyle='rgba(20,40,28,.78)';g.fillRect(0,0,360,300);
+const R=(x0,z0,x1,z1,c)=>{g.fillStyle=c;g.fillRect(mmx(x0),mmz(z0),mmx(x1)-mmx(x0),mmz(z1)-mmz(z0));};
+R(-22,33.4,24,36.6,'#4a4f57');R(-15.2,-7.2,13.8,6.2,'#e8e2d6');R(-16.2,7,-5.3,17,'#c9b8a4');R(5.4,7,17.2,17,'#d4dbe2');R(-5,7,4.5,17,'#9fb6cf');R(-10.95,18.7,9.45,29.7,'#d9773a');R(16,-6,23,1,'#7f97b5');
+g.fillStyle='#fff';g.font='600 15px Anuphan, sans-serif';g.textAlign='center';[['อาคารเรียน',-0.7,0],['หอประชุม',-10.7,12],['โถง',-0.3,12],['ห้องเรียนอาหาร',11.3,12],['สนามบาส',-0.7,24.5],['Server',19.5,-2.5],['ถนน',-14,35.4]].forEach(([t,x,z])=>g.fillText(t,mmx(x),mmz(z)+5));
+g.fillStyle='#ffd54a';walkers.forEach(w=>{if(w.g.position.y<1){g.beginPath();g.arc(mmx(w.g.position.x),mmz(w.g.position.z),3,0,7);g.fill();}});
+const cp=CAR.g.position;g.save();g.translate(mmx(cp.x),mmz(cp.z));g.rotate(-CAR.g.rotation.y);g.fillStyle='#ff4d4d';g.fillRect(-6,-12,12,24);g.restore();
+const me=driving?cp:pos,my=driving?CAR.g.rotation.y+camYawOff:yaw;g.save();g.translate(mmx(me.x),mmz(me.z));g.rotate(-my);g.fillStyle='#3fa9ff';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(0,-11);g.lineTo(8,8);g.lineTo(0,4);g.lineTo(-8,8);g.closePath();g.fill();g.stroke();g.restore();
+g.fillStyle='rgba(255,255,255,.9)';g.font='500 14px Anuphan, sans-serif';g.textAlign='left';g.fillText(driving?'ขับรถ: W/S เร่ง-ถอย · A/D เลี้ยว · Space เบรก · E ลงรถ':'จุดแดง = รถ · กด E ใกล้รถเพื่อขึ้นขับ',8,292);}
+function driveUpdate(dt){const C=CAR;let th=0;if(keys.KeyW||keys.ArrowUp)th+=1;if(keys.KeyS||keys.ArrowDown)th-=1;let st=0;if(keys.KeyA||keys.ArrowLeft)st+=1;if(keys.KeyD||keys.ArrowRight)st-=1;
+C.steer+=(st*0.5-C.steer)*Math.min(1,dt*6);if(th>0)C.speed+=(C.speed<0?14:7)*dt;else if(th<0)C.speed-=(C.speed>0?14:5)*dt;else C.speed*=Math.max(0,1-dt*0.9);if(keys.Space)C.speed*=Math.max(0,1-dt*4);C.speed=Math.max(-5,Math.min(15,C.speed));
+const h=C.g.rotation.y,fw=tv.set(-Math.sin(h),0,-Math.cos(h));const step=C.speed*dt;
+if(Math.abs(step)>1e-4){const dir=fw.clone().multiplyScalar(Math.sign(step));const o=C.g.position.clone().add(dir.clone().multiplyScalar(2.1));o.y=0.7;if(hitDist(o,dir,Math.abs(step)+0.3)<Math.abs(step)+0.3){C.speed*=-0.25;}else{C.g.position.x+=fw.x*step;C.g.position.z+=fw.z*step;C.g.rotation.y+=C.steer*step*0.38;}}
+C.g.position.x=Math.max(-40,Math.min(50,C.g.position.x));C.g.position.z=Math.max(-34,Math.max(-34,Math.min(34.9+1.5,C.g.position.z)));
+C.wheels.forEach((w,i)=>{w.children.forEach(m=>m.rotation.x+=step/0.4);if(i<2)w.rotation.y=C.steer;});
+if(keys.KeyQ)camYawOff+=dt*1.6;if(keys.KeyR)camYawOff-=dt*1.6;camYawOff*=Math.max(0,1-dt*0.5);
+const ch=C.g.rotation.y+camYawOff,back=tv.set(Math.sin(ch),0,Math.cos(ch));cam.position.set(C.g.position.x+back.x*7,C.g.position.y+3.2,C.g.position.z+back.z*7);cam.lookAt(C.g.position.x,C.g.position.y+1.1,C.g.position.z);
+$('wpos').textContent='ความเร็ว '+Math.round(Math.abs(C.speed)*3.6)+' กม./ชม.';}
+addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'){toggleCar();}if(e.code==='KeyF'&&!driving){fly=!fly;vy=0;setMode();}if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();});
 addEventListener('keyup',e=>{keys[e.code]=false;});
 const cv=r.domElement;cv.style.cursor='crosshair';let drag=null;
 const rcW=new THREE.Raycaster(),v2=new THREE.Vector2();let downAt=null,toastT=0;
@@ -956,26 +1038,27 @@ cv.addEventListener('click',e=>{if(document.pointerLockElement===cv){const u=pic
 const mv=downAt?Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1]):0;if(mv<5){const b=cv.getBoundingClientRect();const u=pickC(((e.clientX-b.left)/b.width)*2-1,-((e.clientY-b.top)/b.height)*2+1);if(u){clickU(u);if(u.kind==='door')toast(u);return;}}
 try{const pr=cv.requestPointerLock&&cv.requestPointerLock();if(pr&&pr.catch)pr.catch(()=>{});}catch(err){}});
 let hovT=0;
-document.addEventListener('mousemove',e=>{if(document.pointerLockElement===cv){yaw-=e.movementX*0.0022;pitch=Math.max(-1.45,Math.min(1.45,pitch-e.movementY*0.0022));}});
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===cv&&driving){camYawOff-=e.movementX*0.003;return;}if(document.pointerLockElement===cv){yaw-=e.movementX*0.0022;pitch=Math.max(-1.45,Math.min(1.45,pitch-e.movementY*0.0022));}});
 cv.addEventListener('pointerdown',e=>{if(document.pointerLockElement!==cv)drag=[e.clientX,e.clientY];});
 addEventListener('pointerup',()=>drag=null);
 cv.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*0.005;pitch=Math.max(-1.45,Math.min(1.45,pitch-(e.clientY-drag[1])*0.005));drag=[e.clientX,e.clientY];});
-document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;const on=v=>e=>{e.preventDefault();if(k==='fly'){if(v){fly=!fly;vy=0;setMode();}return;}keys[k]=v;};b.addEventListener('pointerdown',on(true));b.addEventListener('pointerup',on(false));b.addEventListener('pointerleave',on(false));});
-const TP={c:[0,0,20,0],f1:[2,0,4.6,0],f2:[0,FY(2),5.2,0],f3:[0,FY(3),5.2,0],f4:[0,FY(4),5.2,0],srv:[19.5,0,3.4,0],aud:[-2.6,0,12,Math.PI/2],kit:[2.4,0,12,-Math.PI/2]};
-$('wtp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=TP[b.dataset.t];pos.set(t[0],t[1],t[2]);yaw=t[3];pitch=-0.05;vy=0;refreshNear();});
+document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;const on=v=>e=>{e.preventDefault();if(k==='fly'){if(v){if(nearCar()||driving)toggleCar();else{fly=!fly;vy=0;setMode();}}return;}keys[k]=v;};b.addEventListener('pointerdown',on(true));b.addEventListener('pointerup',on(false));b.addEventListener('pointerleave',on(false));});
+const TP={c:[0,0,20,0],f1:[2,0,4.6,0],f2:[0,FY(2),5.2,0],f3:[0,FY(3),5.2,0],f4:[0,FY(4),5.2,0],srv:[19.5,0,3.4,0],aud:[-2.6,0,12,Math.PI/2],kit:[2.4,0,12,-Math.PI/2],car:[6,0,32.4,0]};
+$('wtp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=TP[b.dataset.t];if(driving){driving=false;CAR.speed=0;setMode();}pos.set(t[0],t[1],t[2]);yaw=t[3];pitch=-0.05;vy=0;refreshNear();});
 refreshNear();
-walkUpdate=dt=>{nearT-=dt;if(nearT<=0){nearT=0.25;refreshNear();}
+walkUpdate=dt=>{nearT-=dt;if(nearT<=0){nearT=0.25;refreshNear();}mmT-=dt;if(mmT<=0){mmT=0.15;drawMini();}
 if(toastT>0){toastT-=dt;if(toastT<=0)$('wtoast').style.display='none';}
-hovT-=dt;if(hovT<=0){hovT=0.2;const lk=document.pointerLockElement===cv;const u=lk?pickC(0,0):null;document.querySelector('.xh').classList.toggle('hot',!!u);const hn=$('whint');if(u){hn.textContent='คลิกเพื่อดูข้อมูล: '+nameU(u);hn.style.display='block';}else hn.style.display='none';}
+hovT-=dt;if(hovT<=0){hovT=0.2;const lk=document.pointerLockElement===cv;const u=lk?pickC(0,0):null;document.querySelector('.xh').classList.toggle('hot',!!u);const hn=$('whint');if(driving)hn.style.display='none';else if(nearCar()){hn.textContent='กด E เพื่อขึ้นขับรถ (มือถือกดปุ่ม ✈)';hn.style.display='block';}else if(u){hn.textContent='คลิกเพื่อดูข้อมูล: '+nameU(u);hn.style.display='block';}else hn.style.display='none';}
+if(driving){driveUpdate(dt);return;}
 const run=keys.ShiftLeft||keys.ShiftRight,sp=(fly?8:run?6:3.2)*dt;let fx=0,fz=0;
 if(keys.KeyW||keys.ArrowUp)fz-=1;if(keys.KeyS||keys.ArrowDown)fz+=1;if(keys.KeyA||keys.ArrowLeft)fx-=1;if(keys.KeyD||keys.ArrowRight)fx+=1;
-const L=Math.hypot(fx,fz);if(L){fx/=L;fz/=L;}const c=Math.cos(yaw),sn=Math.sin(yaw);const dx=(fx*c+fz*sn)*sp,dz=(-fx*sn+fz*c)*sp;
+const L=Math.hypot(fx,fz);if(L){fx/=L;fz/=L;}const c=Math.cos(yaw),sn=Math.sin(yaw);const k9=Math.min(1,dt*(L?9:12));smx+=((fx*c+fz*sn)*sp-smx)*k9;smz+=((-fx*sn+fz*c)*sp-smz)*k9;const dx=smx,dz=smz;
 if(fly){pos.x+=dx;pos.z+=dz;if(keys.Space)pos.y+=sp;if(keys.KeyC||keys.ControlLeft)pos.y=Math.max(-0.1,pos.y-sp);}
 else{[[dx,0],[0,dz]].forEach(([mx,mz])=>{if(!mx&&!mz)return;const d=new THREE.Vector3(Math.sign(mx),0,Math.sign(mz)),len=Math.abs(mx+mz)+0.3;
 if(hitDist(tv.set(pos.x,pos.y+0.75,pos.z),d,len)<len||hitDist(tv.set(pos.x,pos.y+1.5,pos.z),d,len)<len)return;const nx=pos.x+mx,nz=pos.z+mz,g=groundAt(nx,pos.y,nz);if(g>pos.y+0.5)return;pos.x=nx;pos.z=nz;});
 const g=groundAt(pos.x,pos.y,pos.z);if(ground&&pos.y>g&&pos.y-g<0.36&&vy<=0){pos.y=g;}else{vy-=22*dt;pos.y+=vy*dt;}if(pos.y<=g){pos.y=g;vy=0;ground=true;}else if(pos.y-g>0.4)ground=false;
 if(keys.Space&&ground){vy=6.5;ground=false;pos.y+=0.01;}}
-cam.position.set(pos.x,pos.y+1.62,pos.z);cam.rotation.set(pitch,yaw,0,'YXZ');
+const mv=Math.hypot(dx,dz)/Math.max(dt,1e-3);if(ground&&!fly&&mv>0.5)bobT+=dt*mv*2.2;else bobT*=0.9;const bob=fly?0:Math.sin(bobT)*0.04*Math.min(1,mv/3);cam.position.set(pos.x,pos.y+1.62+bob,pos.z);cam.rotation.set(pitch,yaw,Math.sin(bobT*0.5)*0.004,'YXZ');
 const f=Math.max(1,Math.min(4,Math.round(pos.y/FH)+1));$('wpos').textContent=(pos.z>6.2||pos.x>14||pos.x<-15.3)?'ภายนอกอาคาร':'ชั้น '+f;};}
 requestAnimationFrame(loop);
 
