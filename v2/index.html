@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>จำลองเหตุการณ์เครือข่าย · เวอร์ชัน 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--mut:#5b6b85;--line:#dfe4ec;--card:#fff;--bg:#f3f5f9;--acc:#0a5cff;--bad:#c8102e;--ok:#1f8a4c;--warn:#d97706}
+@media (prefers-color-scheme:dark){:root{--ink:#e8edf6;--mut:#9fb0c8;--line:#2c3648;--card:#161d2a;--bg:#0e131c}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Anuphan,system-ui,sans-serif}
+header{background:#0a2a66;color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:clamp(20px,2.6vw,28px);font-weight:700}header p{margin:2px 0 0;font-size:13.5px;opacity:.85}
+.ver{display:flex;gap:6px}.ver a{color:#fff;text-decoration:none;padding:7px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.35);font-size:14px}.ver a.on{background:#fff;color:#0a2a66;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar label{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.dd{min-height:38px;padding:5px 30px 5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;cursor:pointer;max-width:100%}
+.tg{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink);cursor:pointer;user-select:none}.tg input{width:18px;height:18px;accent-color:var(--acc)}
+.rng{display:flex;align-items:center;gap:6px;font-size:13.5px}.rng input{accent-color:var(--acc)}
+.stage{position:relative;height:min(78vh,820px);min-height:460px;background:#cfe0ee;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.ov{position:absolute;z-index:5}
+.ban{left:50%;top:10px;transform:translateX(-50%);display:none;padding:9px 18px;border-radius:12px;color:#fff;font-weight:600;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:calc(100% - 24px);text-align:center}
+.card{background:rgba(255,255,255,.97);color:#14213d;border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.25);padding:13px 15px;font-size:13.5px;line-height:1.5}
+.info{left:12px;top:12px;width:min(320px,calc(100% - 24px));display:none}
+.info h3{margin:0 26px 2px 0;font-size:16.5px}.info .d{color:#46546e;margin-bottom:6px}.info table{width:100%;border-collapse:collapse}.info td{border-top:1px solid #e8ebf1;padding:3px 0;vertical-align:top}.info td:first-child{color:#6b778c;width:36%}
+.x{position:absolute;right:8px;top:4px;border:0;background:none;font-size:22px;cursor:pointer;color:#46546e;min-width:32px;min-height:32px}
+.btn{width:100%;min-height:40px;border:0;border-radius:10px;background:var(--bad);color:#fff;font:inherit;font-size:14px;cursor:pointer;margin-top:8px}.btn.okb{background:var(--ok)}
+.imp{right:12px;top:12px;width:min(310px,calc(100% - 24px));display:none;border-left:5px solid var(--bad)}
+.imp h3{margin:0 0 4px;font-size:15.5px}.imp .sec{font-weight:700;margin-top:6px;font-size:12.5px;color:#6b778c}.imp .r{color:var(--bad)}.imp .g{color:var(--ok)}
+.imp table{width:100%;border-collapse:collapse;margin-top:4px}.imp td{padding:2px 0;border-top:1px solid #eef0f4}.imp td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.back{left:12px;bottom:12px;display:none;min-height:42px;padding:6px 16px;border:0;border-radius:12px;background:#0a2a66;color:#fff;font:inherit;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.hint{right:12px;bottom:12px;background:rgba(255,255,255,.92);color:#14213d;padding:6px 12px;border-radius:10px;font-size:13px;pointer-events:none;max-width:calc(100% - 200px)}
+.clock{left:12px;top:12px;background:rgba(255,255,255,.92);color:#14213d;padding:5px 12px;border-radius:10px;font-size:14px;font-weight:600;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;font-size:13px;color:var(--mut);background:var(--card);border-bottom:1px solid var(--line)}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}.legend b{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.panels{max-width:1280px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:860px){.panels{grid-template-columns:1fr}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.pc h2{margin:0 0 8px;font-size:17px}
+.log{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;font-size:13.5px}.log li{padding:5px 0;border-bottom:1px solid var(--line)}.log time{color:var(--mut);margin-right:8px;font-variant-numeric:tabular-nums}
+.log .bad{color:var(--bad)}.log .warn{color:var(--warn)}.log .ok{color:var(--ok)}
+.tw{overflow:auto;max-height:300px}table.t{width:100%;border-collapse:collapse;font-size:13.5px}table.t th{text-align:left;color:var(--mut);font-weight:500;border-bottom:1px solid var(--line);padding:5px 4px;position:sticky;top:0;background:var(--card)}table.t td{padding:5px 4px;border-bottom:1px solid var(--line)}
+td.ok{color:var(--ok)}td.bad{color:var(--bad);font-weight:600}td.warn{color:var(--warn);font-weight:600}
+.dd:focus-visible,.btn:focus-visible,.back:focus-visible,.ver a:focus-visible{outline:3px solid #7fb2ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div><h1>จำลองเหตุการณ์เครือข่าย · เวอร์ชัน 2</h1><p>ผังวิทยาลัยใหม่ อาคารแยกกันมองเห็นชัด · คนมีโครงกระดูกเดินสมจริง · คลิกอาคาร ห้อง หรืออุปกรณ์ได้ทุกจุด</p></div>
+<nav class="ver" aria-label="เลือกเวอร์ชัน"><a href="../index.html">เวอร์ชัน 1</a><a href="index.html" class="on" aria-current="page">เวอร์ชัน 2</a></nav></header>
+<div class="bar">
+<label>เหตุการณ์ <select class="dd" id="scDD"></select></label>
+<label>ไปที่ <select class="dd" id="goDD"></select></label>
+<label class="tg"><input type="checkbox" id="tgCut" checked>ซ่อนผนังที่บังกล้อง</label>
+<label class="tg"><input type="checkbox" id="tgRoof">แสดงหลังคา</label>
+<label class="tg"><input type="checkbox" id="tgLab" checked>ป้ายชื่อ</label>
+<label class="tg"><input type="checkbox" id="tgBone">แสดงโครงกระดูกคน</label>
+<label class="rng">แยกชั้นอาคารเรียน <input type="range" id="exR" min="0" max="100" value="0" aria-label="ระยะแยกชั้น"></label>
+</div>
+<div class="stage" id="stage">
+<div class="ov clock" id="clock"></div>
+<div class="ov ban" id="ban" role="alert"></div>
+<div class="ov card info" id="info"><button class="x" id="infoX" aria-label="ปิด">×</button><h3 id="iT"></h3><div class="d" id="iD"></div><table id="iR"></table><button class="btn" id="iA"></button></div>
+<div class="ov card imp" id="imp" role="status"><h3 id="mT"></h3><div class="sec">เสียอะไร</div><div id="mW"></div><div class="sec">ผลกระทบ</div><div id="mX"></div><table id="mN"></table><div class="sec">ยังใช้ได้ / ระบบช่วย</div><div id="mO"></div><div class="sec">ควรทำ</div><div id="mD"></div><button class="btn okb" id="mGo">ไปดูจุดที่เสีย</button></div>
+<button class="ov back" id="back">⤺ ดูทั้งวิทยาลัย</button>
+<div class="ov hint" id="hint">คลิกอาคาร ห้อง หรืออุปกรณ์ · ลากเพื่อหมุน · เลื่อนลูกกลิ้ง/บีบนิ้วเพื่อซูม</div>
+</div>
+<div class="legend"><span><i style="background:#f2c200"></i>ไฟเบอร์ (Backbone)</span><span><i style="background:#2f7df6"></i>สาย LAN</span><span><i style="background:#ff8a1f"></i>สายกล้อง (PoE)</span><span><b style="background:#22c55e"></b>ข้อมูลไป-กลับ</span><span><b style="background:#38bdf8"></b>WiFi</span><span><b style="background:#ef4444"></b>ทราฟฟิกอันตราย / เสีย</span></div>
+<div class="panels">
+<section class="pc"><h2>บันทึกเหตุการณ์</h2><ol class="log" id="log"></ol></section>
+<section class="pc"><h2>สถานะ AP และกล้อง</h2><div class="tw"><table class="t"><thead><tr><th>อุปกรณ์</th><th>ที่ตั้ง</th><th>เชื่อมต่อ</th><th>สถานะ</th></tr></thead><tbody id="apT"></tbody></table></div></section>
+</div>
+<script src="../three.min.js"></script>
+<script src="../OrbitControls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
