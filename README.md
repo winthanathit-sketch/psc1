@@ -1,5 +1,7 @@
 # Campus Network Simulator
 
+[เปิดเว็บจำลองเครือข่าย](https://winthanathit-sketch.github.io/campus-network-sim/) · [วิทยาเขต v2](https://winthanathit-sketch.github.io/campus-network-sim/v2/)
+
 ## เริ่มแก้จากตรงไหน
 
 - เปิด `index.html` สำหรับฉากหลัก ส่วน `walk.html` เป็นโหมดเดิน และ `learn.html` เป็นบทเรียนที่สร้างด้วย `python tools/build_learn.py` จากหน้าแรกและ `tools/learn_block.js`
